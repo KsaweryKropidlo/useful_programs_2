@@ -1,0 +1,233 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!60!black}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=0.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Analiza rzeczywista}
+\rhead{Praca domowa}
+\cfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\M}{\mathbb{M}}
+\newenvironment{problem}[1]{\section*{Zadanie #1}\addcontentsline{toc}{section}{Zadanie #1}}{}
+\newenvironment{theory}{\par\textbf{Potrzebne fakty.}\ }{\par}
+\newenvironment{solution}{\par\textbf{Rozwiązanie.}\ }{\par}
+
+\title{Praca domowa\\[0.4em]\large Wprowadzenie do analizy rzeczywistej}
+\author{Ksawery Kropidło}
+\date{3 grudnia 2026}
+
+\begin{document}
+\maketitle
+\begin{center}
+\textit{Opracowanie wybranych zadań z listy MIT OpenCourseWare, kurs 18.100B Real Analysis, Problem Set 1 (Spring 2025).}
+\end{center}
+\tableofcontents
+\bigskip
+
+\section*{Informacja o źródle i konwencjach}
+Treść zadań poniżej została zwięźle sparafrazowana na podstawie publicznej listy\footnote{MIT OpenCourseWare, \emph{18.100B Real Analysis, Spring 2025, Problem Set 1}, \url{https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/resources/mit18_100b_s25_pset01_pdf/}.}. Przyjmujemy, że supremum i infimum są rozumiane w \(\R\). W zadaniu 3 przyjmujemy \(\N=\{1,2,3,\ldots\}\); jeśli w danym kursie \(0\in\N\), wynik dla punktu (d) zmienia się, co zaznaczono w rozwiązaniu.
+
+\begin{problem}{1}
+\textbf{Treść.} Niech \(\F\) będzie uporządkowanym ciałem oraz \(1\ne0\). Udowodnić, że \(1>0\).
+
+\begin{theory}
+W uporządkowanym ciele suma liczb dodatnich jest dodatnia, a iloczyn dwóch liczb dodatnich jest dodatni. Ponadto dla każdego \(a\), \(a+(-a)=0\), a mnożenie rozdziela się względem dodawania.
+\end{theory}
+
+\begin{solution}
+Najpierw wykażemy wskazaną tożsamość:
+\[
+(-1)(-1)+(-1)=(-1)(-1)+(-1)\cdot1=(-1)(-1+1)=0.
+\]
+Zatem \((-1)(-1)\) jest elementem przeciwnym do \(-1\), czyli \((-1)(-1)=1\).
+
+Z aksjomatu porządku dokładnie jedna z możliwości zachodzi: \(1>0\), \(1=0\) albo \(1<0\). Druga jest wykluczona przez założenie. Gdyby \(1<0\), to \(-1>0\). Iloczyn dodatnich elementów byłby dodatni, więc
+\[
+1=(-1)(-1)>0,
+\]
+co przeczy \(1<0\). Pozostaje zatem \(\boxed{1>0}\).
+\end{solution}
+\end{problem}
+
+\begin{problem}{2}
+\textbf{Treść.} Działanie dodawania ułamków \(\frac nm+\frac pq=\frac{nq+mp}{mq}\) jest zdefiniowane na klasach równoważności ułamków wymiernych. Sprawdzić, że wynik nie zależy od wybranych reprezentantów.
+
+\begin{theory}
+Ułamki \(\frac{n_1}{m_1}\) i \(\frac{n_2}{m_2}\) są równoważne wtedy i tylko wtedy, gdy \(n_1m_2=n_2m_1\), przy niezerowych mianownikach. Aby wykazać poprawność definicji na klasach równoważności, wystarczy sprawdzić, że równoważne dane wejściowe dają równoważne wyniki.
+\end{theory}
+
+\begin{solution}
+Załóżmy, że
+\[
+ n_1m_2=n_2m_1,\qquad p_1q_2=p_2q_1.
+\]
+Po dodaniu ułamków z pierwszymi reprezentantami otrzymujemy
+\[
+\frac{n_1q_1+m_1p_1}{m_1q_1},
+\]
+a z drugimi
+\[
+\frac{n_2q_2+m_2p_2}{m_2q_2}.
+\]
+Porównujemy iloczyny na krzyż:
+\begin{align*}
+ &(n_1q_1+m_1p_1)m_2q_2\\
+ &\quad=n_1m_2q_1q_2+m_1m_2p_1q_2\\
+ &\quad=n_2m_1q_1q_2+m_1m_2p_2q_1\\
+ &\quad=(n_2q_2+m_2p_2)m_1q_1.
+\end{align*}
+W drugim przejściu użyliśmy obu założeń o równoważności. Otrzymane liczniki i mianowniki spełniają więc kryterium równoważności ułamków. Dodawanie jest dobrze określone.
+\end{solution}
+\end{problem}
+
+\begin{problem}{3}
+\textbf{Treść.} Wyznaczyć supremum i infimum zbiorów: (a) liczb całkowitych mniejszych od \(\sqrt{12}\), (b) liczb wymiernych mniejszych od \(\sqrt{12}\), (c) rozwiązań nierówności \(x^2-x-1<0\), (d) wartości \(\frac{n^2+n}{n^2+1}\) dla \(n\in\N\).
+
+\begin{theory}
+Supremum jest najmniejszym ograniczeniem górnym, a infimum największym ograniczeniem dolnym. Zbiór nieograniczony z dołu nie ma infimum w \(\R\). Dla trójmianu kwadratowego z dodatnim współczynnikiem przy \(x^2\), nierówność \(q(x)<0\) zachodzi między jego dwoma różnymi pierwiastkami.
+\end{theory}
+
+\begin{solution}
+\begin{enumerate}[label=(\alph*)]
+\item Ponieważ \(3<\sqrt{12}<4\), rozpatrywany zbiór to \(\{n\in\Z:n\le3\}\). Zatem \(\sup E=3\). Zbiór nie jest ograniczony z dołu, więc infimum w \(\R\) nie istnieje.
+\item Zbiór liczb wymiernych mniejszych od \(\sqrt{12}\) jest nieograniczony z dołu. Każda liczba \(a<\sqrt{12}\) jest ograniczeniem górnym, a dla każdego \(\varepsilon>0\) istnieje liczba wymierna między \(\sqrt{12}-\varepsilon\) i \(\sqrt{12}\) (gęstość \(\Q\) w \(\R\)). Stąd \(\sup E=\sqrt{12}\), a infimum w \(\R\) nie istnieje.
+\item Pierwiastki równania \(x^2-x-1=0\) wynoszą
+\[
+ r_- =\frac{1-\sqrt5}{2},\qquad r_+=\frac{1+\sqrt5}{2}.
+\]
+Parabola jest skierowana ramionami w górę, więc \(E=(r_-,r_+)\). Zatem \(\inf E=r_-\) oraz \(\sup E=r_+\); żaden z tych kresów nie należy do \(E\).
+\item Oznaczmy \(a_n=\frac{n^2+n}{n^2+1}\). Zachodzi
+\[
+ a_n-1=\frac{n-1}{n^2+1}\ge0,
+\]
+a ponadto
+\[
+ \frac65-a_n=\frac{n^2-5n+6}{5(n^2+1)}
+ =\frac{(n-2)(n-3)}{5(n^2+1)}\ge0
+\]
+dla całkowitych \(n\ge1\): iloczyn jest nieujemny dla \(n=1\) oraz \(n\ge3\), a dla \(n=2\) wynosi zero. Wartość \(1\) jest osiągana dla \(n=1\), a \(\frac65\) dla \(n=2,3\). Wobec tego
+\[
+ \inf E=1,\qquad \sup E=\frac65.
+\]
+Jeżeli konwencja kursu obejmuje \(0\) w \(\N\), to dodatkowo \(a_0=0\), więc wtedy \(\inf E=0\); supremum pozostaje \(\frac65\).
+\end{enumerate}
+\end{solution}
+\end{problem}
+
+\begin{problem}{4}
+\textbf{Treść.} Niech \(\M=\Z[x]\), czyli zbiór wielomianów o współczynnikach całkowitych. Porządek definiujemy przez \(f\prec g\), gdy \(g(x)-f(x)>0\) dla wszystkich dostatecznie dużych \(x\). Wykazać, że jest to porządek (i jest zgodny z działaniami pierścienia).
+
+\begin{theory}
+Niezerowy wielomian ma dla dostatecznie dużych dodatnich argumentów znak swojego współczynnika wiodącego. Ponadto suma wielomianów dodatnich dla dostatecznie dużych argumentów również jest wtedy dodatnia; iloczyn takich wielomianów także jest dodatni.
+\end{theory}
+
+\begin{solution}
+Dla niezerowego \(h\in\Z[x]\) oznaczmy przez \(c(h)\) jego współczynnik wiodący. Z własności wielomianów wynika
+\[
+0\prec h\quad\Longleftrightarrow\quad c(h)>0.
+\]
+W szczególności dla każdego \(h\) zachodzi dokładnie jedna z możliwości: \(h=0\), \(0\prec h\) albo \(0\prec-h\). Po zastosowaniu tego do \(h=g-f\) dostajemy dokładnie jedną z relacji \(f=g\), \(f\prec g\), \(g\prec f\) — jest to własność porządku liniowego.
+
+Jeśli \(f\prec g\) i \(g\prec h\), to dla dostatecznie dużego \(x\) jednocześnie \(g(x)-f(x)>0\) i \(h(x)-g(x)>0\); zatem \(h(x)-f(x)>0\), czyli \(f\prec h\). Relacja jest przechodnia.
+
+Jeśli \(f\prec g\), to \((g+k)-(f+k)=g-f\), więc \(f+k\prec g+k\) dla każdego \(k\in\M\). Gdy ponadto \(0\prec k\), to
+\[
+kg-kf=k(g-f)
+\]
+jest dodatnie dla dostatecznie dużych argumentów, a więc \(kf\prec kg\). Porządek jest zgodny z dodawaniem i mnożeniem przez dodatni element. To dowodzi, że \((\M,\prec)\) jest uporządkowanym pierścieniem.
+\end{solution}
+\end{problem}
+
+\begin{problem}{5}
+\textbf{Treść.} Dla uporządkowanego zbioru wielomianów z poprzedniego zadania wykazać, że nie zachodzi własność archimedesowa.
+
+\begin{theory}
+Własność archimedesowa uporządkowanego pierścienia wymaga, aby dla każdego elementu \(f\) istniała dodatnia liczba całkowita \(n\), dla której \(f\prec n\cdot1\). Innymi słowy, elementy stałe powinny przekroczyć każdy zadany element.
+\end{theory}
+
+\begin{solution}
+Rozważmy wielomian \(f(x)=x\). Dla dowolnej dodatniej liczby całkowitej \(n\) różnica
+\[
+f(x)-n=x-n
+\]
+jest dodatnia dla wszystkich \(x>n\). Z definicji porządku oznacza to \(n\prec f\), a więc \(f\not\prec n\). Nie istnieje zatem liczba całkowita \(n\), która byłaby większa w tym porządku od wielomianu \(x\). Własność archimedesowa nie zachodzi.
+\end{solution}
+\end{problem}
+
+\begin{problem}{6}
+\textbf{Treść.} Udowodnić, że każdy niepusty podzbiór \(E\subset\R\), ograniczony z dołu, ma kres dolny.
+
+\begin{theory}
+Aksjomat zupełności \(\R\) mówi, że każdy niepusty zbiór ograniczony z góry ma supremum. Zbiór \(-E=\{-x:x\in E\}\) jest ograniczony z góry wtedy i tylko wtedy, gdy \(E\) jest ograniczony z dołu.
+\end{theory}
+
+\begin{solution}
+Niech \(E\ne\varnothing\) będzie ograniczony z dołu i zdefiniujmy
+\[
+-E=\{-x:x\in E\}.
+\]
+Zbiór \(-E\) jest niepusty i ograniczony z góry, więc z zupełności \(\R\) istnieje \(s=\sup(-E)\). Połóżmy \(\beta=-s\).
+
+Dla każdego \(x\in E\) mamy \(-x\in-E\), zatem \(-x\le s\), czyli \(\beta\le x\). A więc \(\beta\) jest ograniczeniem dolnym \(E\).
+
+Jeśli \(\alpha\) jest dowolnym ograniczeniem dolnym \(E\), to \(\alpha\le x\) dla wszystkich \(x\in E\). Po pomnożeniu nierówności przez \(-1\) dostajemy \(-x\le-\alpha\), więc \(-\alpha\) jest ograniczeniem górnym \(-E\). Z definicji supremum \(s\le-\alpha\), skąd \(\alpha\le-s=\beta\). Zatem \(\beta\) jest największym ograniczeniem dolnym, czyli
+\[
+\boxed{\inf E=-\sup(-E)}.
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}{7}
+\textbf{Treść.} Wykazać, że dla każdej liczby rzeczywistej \(x\) istnieje \(y\in\R\) takie, że \(y^3=x\).
+
+\begin{theory}
+Korzystamy z zupełności \(\R\): niepusty zbiór ograniczony z góry ma supremum. Funkcja sześcienna jest ciągła; poniżej podajemy bezpośredni argument oparty na rozkładzie różnicy sześcianów. Dla \(x<0\) można użyć nieparzystości potęgowania do trzeciej potęgi.
+\end{theory}
+
+\begin{solution}
+Dla \(x=0\) wybieramy \(y=0\). Niech teraz \(x>0\) i rozważmy
+\[
+A=\{t\in\R:t\ge0\text{ oraz }t^3\le x\}.
+\]
+Zbiór jest niepusty, bo \(0\in A\), i ograniczony z góry: jeśli \(t>\max\{1,x\}\), to \(t^3>x\). Z zupełności istnieje \(y=\sup A\), przy czym \(y\ge0\).
+
+Pokażemy, że \(y^3=x\). Załóżmy najpierw, że \(y^3<x\). Wybierzmy \(\delta>0\) tak małe, by
+\[
+\delta(3y^2+3y\delta+\delta^2)<x-y^3.
+\]
+Jest to możliwe, ponieważ lewa strona dąży do zera, gdy \(\delta\to0^+\). Wtedy
+\[
+(y+\delta)^3-y^3=\delta(3y^2+3y\delta+\delta^2)<x-y^3,
+\]
+czyli \((y+\delta)^3<x\). Zatem \(y+\delta\in A\), co przeczy temu, że \(y\) jest ograniczeniem górnym \(A\).
+
+Załóżmy teraz, że \(y^3>x\). Wybierzmy \(0<\delta<y\) tak małe, by
+\[
+\delta(3y^2-3y\delta+\delta^2)<y^3-x.
+\]
+Wówczas \((y-\delta)^3>x\). Dla każdego \(t\in A\) musi więc zachodzić \(t<y-\delta\): w przeciwnym razie, ponieważ funkcja sześcienna jest rosnąca na liczbach nieujemnych, mielibyśmy \(t^3\ge(y-\delta)^3>x\), sprzecznie z definicją \(A\). Liczba \(y-\delta<y\) byłaby ograniczeniem górnym \(A\), co przeczy temu, że \(y\) jest jego najmniejszym ograniczeniem górnym.
+
+Obie nierówności są niemożliwe, zatem \(y^3=x\). Dla \(x<0\) stosujemy wynik do \(-x>0\): jeśli \(z^3=-x\), to \((-z)^3=x\). Istnienie pierwiastka sześciennego zostało wykazane dla każdego \(x\in\R\).
+\end{solution}
+\end{problem}
+
+\end{document}
