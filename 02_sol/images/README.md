@@ -1,0 +1,1 @@
+W tym środowisku mogę zapisać pliki tekstowe, ale nie mogę dodać binarnego pliku PNG/JPG. Strona używa tymczasowo obrazu z Unsplash. Aby spełnić wymaganie zadania, pobierz mały obraz JPG, zapisz go jako `02_sol/images/obraz.jpg`, a następnie w `02_sol/index.html` zmień adres `src` obrazka na `images/obraz.jpg`.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Moja strona o zainteresowaniach i nauce HTML.">
+  <title>Moje zainteresowania</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Moje zainteresowania</h1>
+    <p>Mała strona o tym, czego lubię się uczyć i co robię w wolnym czasie.</p>
+  </header>
+
+  <main>
+    <section class="card intro" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Cześć, miło Cię poznać!</h2>
+        <p>Interesuję się programowaniem, ponieważ pozwala zamieniać pomysły w działające projekty. Właśnie poznaję HTML i CSS.</p>
+        <p>Poza nauką lubię słuchać muzyki i odkrywać nowe miejsca. Poniżej znajdziesz kilka moich zainteresowań oraz plan nauki.</p>
+      </div>
+      <img
+        src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&amp;fit=crop&amp;w=720&amp;q=80"
+        alt="Laptop z otwartym edytorem kodu na biurku"
+        width="720"
+        height="480"
+      >
+    </section>
+
+    <section class="card" aria-labelledby="hobbies-title">
+      <h2 id="hobbies-title">Moje zainteresowania</h2>
+      <ul class="hobby-list">
+        <li>Programowanie i tworzenie stron internetowych</li>
+        <li>Muzyka i odkrywanie nowych wykonawców</li>
+        <li>Podróże oraz poznawanie ciekawych miejsc</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="plan-title">
+      <h2 id="plan-title">Mój plan nauki</h2>
+      <table>
+        <caption>Tematy, które poznaję</caption>
+        <thead>
+          <tr>
+            <th scope="col">Temat</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Podstawy HTML</td>
+            <td>W trakcie</td>
+          </tr>
+          <tr>
+            <td>Listy, tabele i odnośniki</td>
+            <td>Ukończone</td>
+          </tr>
+          <tr>
+            <td>Podstawy CSS</td>
+            <td>Następny krok</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="more-info">Chcesz poznać HTML? Zajrzyj do <a href="https://developer.mozilla.org/pl/docs/Web/HTML">dokumentacji MDN Web Docs</a>.</p>
+  </main>
+
+  <footer>
+    <p>Strona ćwiczeniowa — HTML i CSS</p>
+  </footer>
+</body>
+</html>

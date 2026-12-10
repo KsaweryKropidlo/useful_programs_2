@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #233044;
+  background: #f2f6fb;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+.site-header {
+  padding: 3rem 1.25rem 2.5rem;
+  color: #ffffff;
+  text-align: center;
+  background: #2457a6;
+}
+
+.site-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.site-header p {
+  margin: 0;
+}
+
+main {
+  width: min(900px, calc(100% - 2rem));
+  margin: 2rem auto;
+}
+
+.card {
+  margin-bottom: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid #dce5f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgb(35 48 68 / 6%);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #174581;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.hobby-list li {
+  margin: 0.45rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+caption {
+  margin-bottom: 0.5rem;
+  color: #526174;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border: 1px solid #dce5f0;
+}
+
+th {
+  color: #ffffff;
+  background: #2457a6;
+}
+
+tbody tr:nth-child(even) {
+  background: #f2f6fb;
+}
+
+a {
+  color: #174581;
+}
+
+a:hover {
+  color: #a13d16;
+}
+
+.more-info {
+  padding: 0.5rem;
+}
+
+footer {
+  padding: 1rem;
+  color: #ffffff;
+  text-align: center;
+  background: #233044;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 620px) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.1rem;
+  }
+}
