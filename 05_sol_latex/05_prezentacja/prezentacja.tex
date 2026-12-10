@@ -1,0 +1,237 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Prezentacja po polsku; kompilacja: pdflatex prezentacja.tex (2 razy).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\definecolor{DeepBlue}{HTML}{15324B}
+\definecolor{BrightTeal}{HTML}{00A6A6}
+\definecolor{WarmGold}{HTML}{F2B84B}
+\setbeamercolor{structure}{fg=BrightTeal}
+\setbeamercolor{title}{fg=DeepBlue}
+\setbeamercolor{frametitle}{fg=DeepBlue,bg=white}
+\setbeamercolor{block title}{fg=white,bg=DeepBlue}
+\setbeamercolor{block body}{bg=DeepBlue!5}
+\setbeamercolor{alertblock title}{fg=white,bg=BrickRed!85!black}
+\setbeamercolor{alertblock body}{bg=BrickRed!5}
+\setbeamercolor{exampleblock title}{fg=white,bg=BrightTeal!85!black}
+\setbeamercolor{exampleblock body}{bg=BrightTeal!7}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title[Wyszukiwanie binarne]{Nie szukaj po kolei!}
+\subtitle{Wyszukiwanie binarne — sprytny sposób na duże dane}
+\author{Zespół Projektowy}
+\institute{Algorytmy i struktury danych}
+\date{\today}
+
+\begin{document}
+
+% 1/10 — slajd tytułowy
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% 2/10 — wymagany spis treści
+\begin{frame}{Plan prezentacji}
+  \tableofcontents
+  \vfill
+  \centering\small\color{DeepBlue}Od intuicji, przez działanie, aż po ograniczenia algorytmu.
+\end{frame}
+
+\section{Pomysł}
+% 3/10
+\begin{frame}{Jak znaleźć jedną rzecz w milionie?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Podejście liniowe}
+        Sprawdzamy element za elementem, aż trafimy na szukany.
+        \[
+          1,\ 2,\ 3,\ \ldots,\ n
+        \]
+        W najgorszym przypadku: \alert{$n$ porównań}.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Podejście binarne}
+        Zaglądamy do środka i za każdym razem odrzucamy połowę danych.
+        \[
+          n \longrightarrow \frac n2 \longrightarrow \frac n4 \longrightarrow \cdots
+        \]
+        Warunek: dane muszą być posortowane.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{1ex}
+  \begin{alertblock}{Kluczowa intuicja}
+    Nie przeglądaj wszystkiego — wykorzystaj informację, którą daje porządek!
+  \end{alertblock}
+\end{frame}
+
+\section{Jak to działa?}
+% 4/10
+\begin{frame}{Algorytm w czterech krokach}
+  \begin{enumerate}
+    \item Ustaw granice przeszukiwanego fragmentu: \texttt{lewy} i \texttt{prawy}.
+    \item Oblicz indeks środka i porównaj jego wartość z celem.
+    \item Jeśli wartości są różne, zachowaj tylko tę połowę, w której cel może wystąpić.
+    \item Powtarzaj, aż znajdziesz element albo przedział stanie się pusty.
+  \end{enumerate}
+  \vfill
+  \begin{block}{Niezmiennik — nasza gwarancja}
+    Jeśli szukany element występuje, to na każdym kroku nadal znajduje się w aktualnym przedziale.
+  \end{block}
+\end{frame}
+
+% 5/10
+\begin{frame}{Dlaczego to jest szybkie?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Liczba kroków}
+        Po każdym porównaniu rozmiar problemu maleje dwukrotnie:
+        \[
+          N,\quad \frac N2,\quad \frac N{2^2},\quad \ldots,\quad \frac N{2^k}.
+        \]
+        Kończymy, gdy pozostaje najwyżej jeden element:
+        \[
+          \frac N{2^k}\leq 1
+          \quad\Longrightarrow\quad
+          k\geq \log_2 N.
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{exampleblock}{Przykład skali}
+        Dla miliona elementów:
+        \[
+          \lceil\log_2(1\,000\,000)\rceil=20.
+        \]
+        Około 20 porównań zamiast nawet miliona!
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \centering\small Złożoność czasowa: $O(\log n)$; pamięć wersji iteracyjnej: $O(1)$.
+\end{frame}
+
+\section{Zobaczmy przykład}
+% 6/10 — ilustracja wektorowa rysowana w TikZ, bez zewnętrznych plików
+\begin{frame}{Obraz działania: połowa znika}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+    \foreach \i/\v in {0/3,1/7,2/12,3/18,4/24,5/31,6/37,7/45,8/52,9/68,10/81} {
+      \draw[rounded corners=2pt, fill=DeepBlue!7, draw=DeepBlue!35] (\i*0.92,0) rectangle +(0.78,0.62);
+      \node[font=\scriptsize\bfseries] at (\i*0.92+0.39,0.31) {\v};
+    }
+    \draw[-{Stealth[length=3mm]}, very thick, BrightTeal] (3.15,1.3) -- (5.0,0.78);
+    \node[above, text=DeepBlue] at (3.1,1.3) {Środek = 31};
+    \node[below, text=DeepBlue] at (5.0,-0.18) {Szukamy 37 $>$ 31: odrzucamy lewą część};
+    \draw[very thick, WarmGold] (5.52,-0.42) -- (9.94,-0.42);
+    \node[below, text=DeepBlue] at (7.7,-0.57) {zostaje tylko ten przedział};
+  \end{tikzpicture}
+  \vspace{1.4cm}
+  \begin{alertblock}{Wizualizacja}
+    Posortowana tablica pozwala bezpiecznie odrzucać połowę elementów po każdym porównaniu.
+  \end{alertblock}
+\end{frame}
+
+% 7/10
+\begin{frame}{Przykład krok po kroku: szukamy 37}
+  \small
+  Tablica: $[2,\ 5,\ 8,\ 12,\ 16,\ 23,\ 38,\ 56,\ 72,\ 91]$
+  \vspace{1ex}
+  \begin{center}
+    \begin{tabular}{@{}clll@{}}
+      \toprule
+      Krok & Środek & Porównanie & Następna decyzja \\
+      \midrule
+      1 & 16 & $37>16$ & Szukaj po prawej stronie \\
+      2 & 56 & $37<56$ & Szukaj po lewej stronie \\
+      3 & 23 & $37>23$ & Został fragment z 38 \\
+      4 & 38 & $37<38$ & Przedział pusty: brak elementu \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \vfill
+  \begin{exampleblock}{Wniosek}
+    Algorytm nie znalazł 37 — i potrafi to stwierdzić po zaledwie czterech porównaniach.
+  \end{exampleblock}
+\end{frame}
+
+\section{W praktyce}
+% 8/10
+\begin{frame}{Od pomysłu do kodu}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Szkic wersji iteracyjnej}
+        \small
+        \texttt{lewy = 0; prawy = n - 1}\\
+        \texttt{while lewy <= prawy:}\\
+        \texttt{\quad srodek = lewy + (prawy-lewy)//2}\\
+        \texttt{\quad porownaj cel z tablica[srodek]}\\
+        \texttt{\quad zawęź lewy lub prawy}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{alertblock}{Uwaga na przepełnienie}
+        Zamiast $(lewy+prawy)/2$ użyj bezpieczniejszego wzoru:
+        \[
+          środek = lewy + \frac{prawy-lewy}{2}.
+        \]
+      \end{alertblock}
+      \begin{exampleblock}{Pamiętaj}
+        Indeksy, warunek pętli i kierunek zawężania muszą być spójne.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 9/10
+\begin{frame}{Kiedy warto użyć wyszukiwania binarnego?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Sprawdza się, gdy}
+        \begin{itemize}
+          \item dane są posortowane,
+          \item można szybko odczytać element o danym indeksie,
+          \item wykonujemy wiele zapytań do tego samego zbioru.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Nie zawsze ma sens}
+        \begin{itemize}
+          \item jednorazowe wyszukiwanie w nieposortowanych danych,
+          \item listy wiązane bez swobodnego dostępu,
+          \item koszt sortowania przewyższa korzyść z szybkich zapytań.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vfill
+  \centering\large\color{DeepBlue}Najpierw oceń dane i sposób dostępu — potem wybierz algorytm.
+\end{frame}
+
+\section{Podsumowanie}
+% 10/10
+\begin{frame}{Mniej sprawdzania, więcej myślenia}
+  \begin{block}{Trzy rzeczy do zapamiętania}
+    \begin{enumerate}
+      \item Wyszukiwanie binarne wymaga uporządkowanych danych.
+      \item Każdy krok odrzuca połowę aktualnego przedziału.
+      \item Czas działania rośnie logarytmicznie: $O(\log n)$.
+    \end{enumerate}
+  \end{block}
+  \vfill
+  \centering
+  {\Huge\color{BrightTeal}Dziękuję za uwagę!}\\[1ex]
+  {\large Pytania?}
+\end{frame}
+
+\end{document}
