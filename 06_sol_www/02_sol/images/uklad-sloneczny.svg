@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" role="img" aria-labelledby="title desc">
+  <title id="title">Układ Słoneczny</title>
+  <desc id="desc">Schemat Słońca i ośmiu planet na orbitach.</desc>
+  <defs>
+    <radialGradient id="space"><stop stop-color="#1b2b59"/><stop offset="1" stop-color="#0c1430"/></radialGradient>
+    <radialGradient id="sun"><stop stop-color="#fff5b0"/><stop offset=".62" stop-color="#ffc247"/><stop offset="1" stop-color="#f07a34"/></radialGradient>
+    <linearGradient id="saturn" x2="0" y2="1"><stop stop-color="#f3d9a1"/><stop offset="1" stop-color="#bd8e56"/></linearGradient>
+  </defs>
+  <rect width="840" height="420" rx="24" fill="url(#space)"/>
+  <g fill="#dbe5ff" opacity=".8">
+    <circle cx="72" cy="65" r="2"/><circle cx="167" cy="319" r="1.7"/><circle cx="241" cy="52" r="1.4"/><circle cx="331" cy="364" r="2"/><circle cx="460" cy="42" r="1.5"/><circle cx="527" cy="337" r="1.7"/><circle cx="687" cy="76" r="2"/><circle cx="778" cy="298" r="1.5"/><circle cx="756" cy="157" r="1.2"/><circle cx="98" cy="209" r="1.2"/>
+  </g>
+  <g fill="none" stroke="#aebdf0" stroke-opacity=".25" stroke-width="1.5">
+    <ellipse cx="105" cy="210" rx="48" ry="48"/><ellipse cx="105" cy="210" rx="78" ry="78"/><ellipse cx="105" cy="210" rx="112" ry="112"/><ellipse cx="105" cy="210" rx="147" ry="147"/><ellipse cx="105" cy="210" rx="191" ry="191"/><ellipse cx="105" cy="210" rx="240" ry="240"/><ellipse cx="105" cy="210" rx="292" ry="292"/><ellipse cx="105" cy="210" rx="350" ry="350"/>
+  </g>
+  <circle cx="105" cy="210" r="28" fill="url(#sun)"/>
+  <circle cx="153" cy="210" r="4" fill="#aaa9a5"/><circle cx="105" cy="132" r="6" fill="#df9b69"/><circle cx="105" cy="322" r="7" fill="#62a9db"/><circle cx="252" cy="210" r="5" fill="#cf735c"/><circle cx="105" cy="19" r="15" fill="#d8a876"/><circle cx="345" cy="210" r="13" fill="#e4bc83"/>
+  <ellipse cx="105" cy="450" rx="28" ry="8" fill="none" stroke="#d7c89e" stroke-width="4" transform="rotate(-10 105 450)"/>
+  <circle cx="-187" cy="210" r="10" fill="#89c7cf"/><circle cx="105" cy="-140" r="10" fill="#6287e8"/>
+  <g fill="#e7edff" font-family="system-ui,sans-serif" font-size="13">
+    <text x="142" y="190">Merkury</text><text x="116" y="122">Wenus</text><text x="116" y="343">Ziemia</text><text x="260" y="199">Mars</text><text x="111" y="42">Jowisz</text><text x="365" y="198">Saturn</text>
+  </g>
+</svg>
