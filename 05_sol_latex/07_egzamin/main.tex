@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{1.2em}
+\setlist{nosep}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\title{Egzamin licencjacki z fizyki\\\large Opracowanie zagadnień — fizyka ogólna i teoretyczna}
+\author{Materiały do nauki}
+\date{\today}
+\newcommand{\topic}[2]{\subsection{#1}\label{#2}}
+\newcommand{\odp}{\paragraph{Warto umieć powiedzieć.}}
+\begin{document}
+\maketitle
+\begin{center}
+Źródło listy: \url{https://wfa.uwr.edu.pl/wp-content/uploads/sites/216/2025/10/Pytania-lic-Fizyka-I-st.pdf}
+\end{center}
+\begin{quote}\small
+Zakres opracowania odpowiada 29 punktom fizyki ogólnej oraz trzem pierwszym pytaniom fizyki teoretycznej, które można było potwierdzić w dostępnym tekście listy. Pełny PDF należy sprawdzić przed egzaminem; niezweryfikowanej dalszej części listy teoretycznej nie uzupełniam przez zgadywanie. Zależności podano w standardowych konwencjach, a ich stosowalność zależy od założeń konkretnego problemu.
+\end{quote}
+\tableofcontents
+\newpage
+\section{Fizyka ogólna}
+
+\topic{Zasady dynamiki Newtona. Pęd. Zasada zachowania pędu}{newton}
+Mechanika Newtona opisuje ruch ciał w układzie inercjalnym. Pierwsza zasada wprowadza takie układy: ciało, na które nie działa siła wypadkowa, pozostaje w spoczynku albo porusza się ruchem jednostajnym prostoliniowym. Druga zasada wiąże zmianę ruchu z oddziaływaniem: $\vec F_{\rm wypadkowa}=d\vec p/dt$, gdzie $\vec p=m\vec v$ dla stałej masy; wtedy otrzymujemy $\vec F=m\vec a$. Trzecia zasada mówi, że siły wzajemnego oddziaływania dwóch ciał są równe co do wartości, przeciwnie skierowane i działają na różne ciała, więc nie znoszą się w równaniu ruchu jednego z nich.
+
+Pęd jest wektorem, a jego zmiana zależy od impulsu siły: $\Delta\vec p=\int\vec F\,dt$. Dla izolowanego układu siły zewnętrzne są pomijalne, zatem całkowity pęd jest stały. Zasada ta wyjaśnia odrzut, zderzenia i napęd rakietowy. W zderzeniach sprężystych zachowuje się także energia kinetyczna; w niesprężystych część energii mechanicznej przechodzi w energię wewnętrzną, lecz pęd izolowanego układu nadal jest zachowany. Rozwiązując zadanie, trzeba określić układ, kierunki osi i to, czy impuls zewnętrzny można zaniedbać.
+\odp Wypowiedz drugą zasadę w postaci pędowej i wyjaśnij, dlaczego pary sił z trzeciej zasady nie kasują się w równaniu pojedynczego ciała.
+
+\topic{Inercjalne i nieinercjalne układy odniesienia. Siły bezwładności}{uklady}
+Układ inercjalny to układ, w którym spełniona jest pierwsza zasada Newtona; każdy inny porusza się względem niego ruchem jednostajnym prostoliniowym. Układ przyspieszający lub obracający się jest nieinercjalny. Aby w takim układzie zachować postać równania $m\vec a=\sum\vec F$, wprowadza się siły bezwładności, które nie wynikają z oddziaływania z innym ciałem, lecz z przyspieszenia układu odniesienia. Dla układu o przyspieszeniu translacyjnym $\vec a_0$ siła pozorna wynosi $\vec F_b=-m\vec a_0$.
+
+W układzie obracającym się pojawia się między innymi siła odśrodkowa $-m\vec\Omega\times(\vec\Omega\times\vec r)$ oraz siła Coriolisa $-2m\vec\Omega\times\vec v'$, gdzie prędkość $\vec v'$ mierzymy względem obracającego się układu. Siła Coriolisa odchyla ruch ciał względem powierzchni Ziemi i ma znaczenie w meteorologii oraz wahał wahadła Foucaulta. Siły pozorne mogą wykonywać pracę lub nie, zależnie od ruchu i rodzaju siły; nie należy mylić ich z siłami reakcji Newtonowskiej. Wybór układu jest narzędziem upraszczającym obliczenia, lecz musi być jawny.
+\odp Podaj przykład siły pozornej i wyjaśnij, dlaczego pasażer hamującego autobusu „leci” do przodu w opisie związanym z autobusem.
+
+\topic{Praca i energia. Energia kinetyczna i potencjalna. Siły zachowawcze. Zasada zachowania energii mechanicznej}{energia}
+Praca siły przy przesunięciu po torze $C$ jest całką $W=\int_C\vec F\cdot d\vec r$. Moc chwilowa to $P=dW/dt=\vec F\cdot\vec v$. Z twierdzenia o pracy i energii wynika, że praca siły wypadkowej równa się zmianie energii kinetycznej, $W_{\rm wyp}=\Delta K$, gdzie $K=mv^2/2$. Siłę nazywamy zachowawczą, gdy jej praca zależy wyłącznie od położenia początkowego i końcowego, a po zamkniętym obiegu jest zerowa. Można wtedy zdefiniować energię potencjalną $U$ tak, że $\vec F=-\nabla U$.
+
+Energia mechaniczna $E=K+U$ pozostaje stała, jeśli działają wyłącznie siły zachowawcze. Gdy występuje tarcie lub opór, mechaniczna energia układu maleje, ale nie znika: przechodzi w energię wewnętrzną. Potencjał grawitacyjny blisko powierzchni Ziemi daje $U=mgh$, a dla dwóch mas w polu Newtona $U=-GMm/r$ przy wyborze zera w nieskończoności. Poziom zerowy energii potencjalnej jest umowny, znaczenie fizyczne ma różnica energii. Warto rozróżniać energię układu od pracy wykonanej nad nim i wskazać, które siły uwzględniamy.
+\odp Wyprowadź związek między siłą zachowawczą a potencjałem oraz podaj przykład, w którym energia mechaniczna nie jest zachowana, lecz energia całkowita tak.
+
+\topic{Dynamika bryły sztywnej. Zasada zachowania momentu pędu}{bryla}
+Bryła sztywna zachowuje odległości między swoimi punktami. Jej ruch można rozłożyć na ruch środka masy i obrót wokół niego. Moment siły względem punktu $O$ to $\vec\tau=\vec r\times\vec F$, a moment pędu punktu materialnego $\vec L=\vec r\times\vec p$. Związek dynamiczny ma postać $d\vec L/dt=\vec\tau_{\rm zewn}$. Dla obrotu wokół stałej osi i stałego momentu bezwładności $I$ otrzymujemy $\tau=I\alpha$, analogię do $F=ma$. Energia obrotu wynosi $K_{\rm obr}=I\omega^2/2$.
+
+Moment bezwładności $I=\int r_\perp^2\,dm$ zależy od rozkładu masy względem osi; twierdzenie Steinera daje $I=I_{\rm CM}+Md^2$. Jeśli wypadkowy moment sił zewnętrznych jest zerowy, całkowity moment pędu układu pozostaje stały, nawet gdy zmienia się $I$. Łyżwiarz przyciągający ręce zwiększa prędkość obrotową zgodnie z $I\omega=\mathrm{const}$. Toczenie bez poślizgu łączy $v_{\rm CM}=R\omega$ i energię postępową z obrotową. W odpowiedzi należy odróżnić moment siły od momentu pędu i określić punkt odniesienia.
+\odp Wyjaśnij zachowanie momentu pędu i rolę momentu bezwładności na przykładzie łyżwiarza lub toczenia.
+
+\topic{Oscylator harmoniczny, drgania tłumione i wymuszone, rezonans}{oscylator}
+Oscylator harmoniczny spełnia równanie $m\ddot x+kx=0$, ponieważ siła sprężystości jest proporcjonalna do wychylenia i skierowana ku położeniu równowagi. Częstość własna wynosi $\omega_0=\sqrt{k/m}$, a rozwiązanie ma postać sinusoidalną. Energia $E=m\dot x^2/2+kx^2/2$ jest stała bez strat. Tłumienie lepkie modeluje siła $-b\dot x$; dla słabego tłumienia amplituda maleje wykładniczo, a częstość drgań nieco mniejsza od $\omega_0$. W zależności od tłumienia ruch może być oscylacyjny, krytyczny lub aperiodyczny.
+
+Przy wymuszeniu okresowym $F_0\cos\omega t$ po zaniku przejściowej odpowiedzi pozostają drgania ustalone o częstości wymuszenia. Amplituda zależy od $\omega$ i tłumienia, a przesunięcie fazowe zmienia się w pobliżu rezonansu. Rezonans to silna odpowiedź układu, gdy częstość wymuszenia jest bliska częstości własnej; tłumienie ogranicza maksymalną amplitudę. Rezonans jest użyteczny w selekcji częstotliwości, ale może też prowadzić do uszkodzeń konstrukcji. Należy odróżnić częstość własną od częstości wymuszenia i pamiętać, że maksimum amplitudy przy tłumieniu nie zawsze występuje dokładnie przy $\omega_0$.
+\odp Narysuj jakościowo amplitudę drgań wymuszonych w funkcji częstości i opisz wpływ tłumienia.
+
+\topic{Grawitacja: prawo Newtona, prawa Keplera, energia potencjalna}{grawitacja}
+Prawo powszechnego ciążenia Newtona mówi, że dwie masy $m_1,m_2$ przyciągają się siłą o wartości $F=Gm_1m_2/r^2$, skierowaną wzdłuż prostej łączącej ich środki. Pole grawitacyjne masy punktowej ma natężenie $\vec g=-GM\vec r/r^3$, a potencjał $\Phi=-GM/r$ przy zerze w nieskończoności. Energia potencjalna masy próbnej wynosi $U=m\Phi$. W pobliżu Ziemi, dla wysokości znacznie mniejszej od promienia planety, można stosować przybliżenie $U\simeq mgh$.
+
+Prawa Keplera opisują orbity planet: orbity są elipsami z centralnym ciałem w jednym ognisku; promień wodzący zakreśla równe pola w równych czasach; kwadrat okresu obiegu jest proporcjonalny do sześcianu wielkiej półosi. Dla orbity kołowej równowaga siły grawitacji i dośrodkowej prowadzi do $v=\sqrt{GM/r}$ i okresu $T=2\pi\sqrt{r^3/(GM)}$. Zachowanie energii pozwala analizować prędkość ucieczki $v_{\rm esc}=\sqrt{2GM/r}$. Prawo Newtona jest granicznym opisem słabego pola i małych prędkości względem teorii względności.
+\odp Powiąż prawa Keplera z zachowaniem momentu pędu i wyprowadź prędkość satelity na orbicie kołowej.
+
+\topic{Statyka i dynamika płynów: prawa Pascala i Archimedesa, równanie ciągłości i Bernoulliego}{plyny}
+Ciśnienie jest siłą przypadającą na jednostkę powierzchni, $p=F_\perp/A$. W płynie w spoczynku ciśnienie na głębokości $h$ rośnie o $\rho gh$ względem powierzchni. Prawo Pascala stwierdza, że zmiana ciśnienia wywierana na zamknięty płyn przenosi się do wszystkich jego punktów; stanowi podstawę działania prasy hydraulicznej. Prawo Archimedesa mówi, że na ciało zanurzone działa skierowana ku górze siła wyporu równa ciężarowi wypartego płynu, $F_w=\rho_{pł}gV_{wypartego}$. Pływanie zależy od porównania średniej gęstości ciała z gęstością płynu.
+
+Dla ustalonego przepływu nieściśliwego płynu przez przewód zachodzi równanie ciągłości $A v=\mathrm{const}$: węższy przekrój oznacza większą prędkość. Równanie Bernoulliego dla idealnego, nielepkiego płynu wzdłuż linii prądu ma postać $p+\rho v^2/2+\rho gh=\mathrm{const}$. Wyraża bilans energii na jednostkę objętości i tłumaczy między innymi zmianę ciśnienia przy zwężeniu przewodu. Nie wolno stosować go bez uwzględnienia strat lepkościowych ani pomp. W realnych przepływach pojawiają się turbulencje i straty ciśnienia.
+\odp Wskaż założenia Bernoulliego oraz wyjaśnij, dlaczego ciało zanurzone odczuwa siłę wyporu.
+
+\topic{Transformacje Galileusza i Lorentza. Relatywistyczne transformacje długości, czasu, pędu i energii}{wzglednosc}
+Mechanika klasyczna używa transformacji Galileusza: dla układu poruszającego się z prędkością $v$ względem drugiego $x'=x-vt$, $t'=t$. Czas jest absolutny, a prędkości składają się liniowo. Elektrodynamika i stałość prędkości światła wymagają transformacji Lorentza: $x'=\gamma(x-vt)$, $t'=\gamma(t-vx/c^2)$, gdzie $\gamma=(1-v^2/c^2)^{-1/2}$. Dla $v\ll c$ czynnik $\gamma\simeq1$, odzyskujemy więc przybliżenie Galileuszowskie.
+
+Z transformacji wynikają dylatacja czasu $\Delta t=\gamma\Delta\tau$ i skrócenie długości w kierunku ruchu $L=L_0/\gamma$. Czas własny mierzy zegar poruszający się wraz z obiektem, a długość własna jest mierzona w układzie spoczynku obiektu. Relatywistyczne składanie prędkości $u'=(u-v)/(1-uv/c^2)$ nie pozwala przekroczyć $c$. Pęd wynosi $\vec p=\gamma m\vec v$, energia całkowita $E=\gamma mc^2$, energia spoczynkowa $E_0=mc^2$, a $E^2=p^2c^2+m^2c^4$. Relatywistyczna energia kinetyczna to $K=(\gamma-1)mc^2$. Efekty te są mierzalne przy dużych prędkościach i kluczowe w fizyce cząstek.
+\odp Wyjaśnij, dlaczego skrócenie Lorentza nie jest sprzecznością i odróżnij czas własny od czasu współrzędnościowego.
+
+\topic{Gaz doskonały, przemiany i równanie stanu}{gaz}
+Gaz doskonały to model cząstek o pomijalnych rozmiarach, które oddziałują między zderzeniami zaniedbywalnie, a zderzają się sprężyście. Równanie stanu ma postać $pV=nRT=Nk_BT$. Łączy ciśnienie, objętość i temperaturę bezwzględną. Model dobrze opisuje rozrzedzone gazy, gdy rozmiar cząsteczek jest mały względem średniej odległości. Przemiana izotermiczna zachodzi przy stałym $T$, więc $pV=\mathrm{const}$; izochoryczna przy stałym $V$, zatem $p/T=\mathrm{const}$; izobaryczna przy stałym $p$, zatem $V/T=\mathrm{const}$.
+
+W przemianie adiabatycznej nie ma wymiany ciepła z otoczeniem, $Q=0$. Dla odwracalnej przemiany gazu doskonałego zachodzi $pV^\kappa=\mathrm{const}$, gdzie $\kappa=C_p/C_V$. Praca gazu przy zmianie objętości wynosi $W=\int p\,dV$; na wykresie $p(V)$ jest polem pod krzywą. Zmiana energii wewnętrznej gazu doskonałego zależy wyłącznie od temperatury. Trzeba określić konwencję znaku pracy: tutaj $W$ oznacza pracę wykonaną przez gaz, więc pierwsza zasada ma postać $\Delta U=Q-W$. Rzeczywiste gazy odbiegają od modelu przy dużych gęstościach i niskich temperaturach.
+\odp Rozpoznaj rodzaj przemiany z warunku stałości wielkości i zinterpretuj jej przebieg na wykresie $p(V)$.
+
+\topic{Pierwsza zasada termodynamiki. Zasada ekwipartycji energii}{pierwsza}
+Pierwsza zasada termodynamiki jest bilansem energii dla układu makroskopowego. Przy konwencji, w której $W$ jest pracą wykonaną przez układ, $\Delta U=Q-W$. Ciepło $Q$ i praca $W$ opisują sposób przekazywania energii, nie są funkcjami stanu; energia wewnętrzna $U$ jest funkcją stanu. Dla gazu doskonałego energia wewnętrzna zależy od temperatury, a w modelu klasycznym wynika z energii ruchu cząsteczek. W cyklu, po którym układ wraca do stanu początkowego, $\Delta U=0$, więc ciepło netto równa się pracy netto.
+
+Zasada ekwipartycji mówi, że w klasycznej równowadze każdy niezależny kwadratowy stopień swobody wnosi średnio $k_BT/2$ do energii cząsteczki. Dla gazu jednoatomowego trzy stopnie translacyjne dają $U=3Nk_BT/2$ i $C_V=3R/2$ w przeliczeniu na mol. Dla cząsteczek dwuatomowych w odpowiednim zakresie temperatur dochodzą stopnie rotacyjne, a przy wyższych temperaturach mogą uaktywnić się drgania. Zasada zawodzi przy kwantowym „zamrożeniu” stopni swobody oraz w skrajnych warunkach. Ciepło właściwe zależy zatem od struktury cząsteczki i temperatury.
+\odp Zastosuj pierwszą zasadę do izochory i izotermy oraz wyjaśnij sens ekwipartycji.
+
+\topic{Druga zasada termodynamiki. Ciepło zredukowane i entropia}{druga}
+Druga zasada wskazuje kierunek procesów i ogranicza zamianę ciepła na pracę. W sformułowaniu Clausiusa ciepło samorzutnie nie przepływa od ciała chłodniejszego do cieplejszego; w sformułowaniu Kelvinowskim nie można zbudować silnika, który w cyklu zamienia całe pobrane ciepło na pracę. Dla odwracalnego obiegu Carnota sprawność wynosi $\eta=1-T_c/T_h$, co wyznacza górną granicę sprawności silnika pracującego między temperaturami $T_h$ i $T_c$.
+
+Dla procesu odwracalnego ciepło zredukowane to $\delta Q_{\rm rev}/T$, a zmiana entropii spełnia $dS=\delta Q_{\rm rev}/T$. Entropia jest funkcją stanu; dla izolowanego układu nie maleje: $\Delta S\geq0$, przy równości dla procesu odwracalnego. Dla przemiany fazowej o temperaturze $T$ zmiana entropii wynosi $Q_{\rm rev}/T$. W procesie nieodwracalnym entropia całkowita układu i otoczenia rośnie, choć entropia samego układu może maleć, gdy oddaje on ciepło. Mikroskopowo entropia wiąże się z liczbą dostępnych mikrostanów, $S=k_B\ln\Omega$. Należy odróżniać entropię od „nieporządku” rozumianego potocznie.
+\odp Sformułuj drugą zasadę na dwa sposoby i wyjaśnij, dlaczego entropia izolowanego układu nie maleje.
+
+\topic{Siły spójności: napięcie powierzchniowe, kapilarność. Ruchy Browna}{spojnosc}
+Cząsteczki cieczy przyciągają się siłami spójności. Na powierzchni cieczy brak równowagi oddziaływań po obu stronach powoduje energię powierzchniową; napięcie powierzchniowe $\sigma$ można interpretować jako energię potrzebną do zwiększenia powierzchni o jednostkę albo siłę na jednostkę długości brzegu. Ciecz dąży do minimalizacji powierzchni, dlatego krople są w przybliżeniu kuliste. Różnica ciśnień po obu stronach zakrzywionej powierzchni opisuje prawo Laplace’a, dla kropli kulistej $\Delta p=2\sigma/R$.
+
+Kapilarność wynika z napięcia powierzchniowego oraz zwilżania. W cienkiej rurce ciecz podnosi się lub obniża, a wysokość zależy od promienia rurki, gęstości cieczy, napięcia i kąta zwilżania: $h=2\sigma\cos\theta/(\rho g r)$. Ruchy Browna to chaotyczny ruch zawieszonych drobin wywołany nierównomiernymi zderzeniami cząsteczek cieczy. Stanowią dowód ziarnistej budowy materii i są opisywane statystycznie, m.in. przez dyfuzję. Ruchów tych nie należy utożsamiać z ruchem własnym cząsteczek cieczy; obserwowana drobina jest obiektem znacznie większym, poruszanym przez fluktuacje termiczne.
+\odp Wyjaśnij, jak napięcie powierzchniowe prowadzi do zjawiska kapilarnego i jaki wniosek o budowie materii wynika z ruchów Browna.
+
+\topic{Zjawiska transportowe w gazach: dyfuzja, przewodnictwo cieplne, lepkość i przewodnictwo elektryczne}{transport}
+Zjawiska transportowe są skutkiem mikroskopowego ruchu cząsteczek i prowadzą do wyrównywania niejednorodności. Dyfuzja przenosi cząsteczki z obszaru większego stężenia do mniejszego; w przybliżeniu opisuje ją prawo Ficka, $\vec j=-D\nabla n$. Przewodnictwo cieplne przenosi energię w kierunku spadku temperatury, $\vec q=-\kappa\nabla T$. Lepkość wynika z transportu pędu między warstwami poruszającymi się z różnymi prędkościami; naprężenie ścinające jest proporcjonalne do gradientu prędkości, ze współczynnikiem lepkości dynamicznej $\eta$.
+
+W gazie cząsteczki przemieszczają się średnio na odległość rzędu drogi swobodnej przed zderzeniem, dlatego współczynniki transportu zależą od średniej prędkości, drogi swobodnej i gęstości. Przewodnictwo elektryczne wiąże się z ruchem nośników ładunku pod wpływem pola. W modelu Drudego elektrony zderzają się z jonami sieci, a ich uporządkowany dryf prowadzi do prawa Ohma makroskopowego. Temperatura i koncentracja nośników wpływają na przewodnictwo. Zjawisk tych nie należy łączyć w jeden mechanizm: transportują różne wielkości zachowawcze, ale ich równania mają podobną postać gradientową.
+\odp Porównaj wielkość transportowaną w dyfuzji, przewodnictwie cieplnym i lepkości.
+
+\topic{Potencjał i natężenie pola elektrycznego. Strumień elektryczny. Prawo Gaussa}{gauss}
+Pole elektryczne opisuje siłę działającą na ładunek próbny: $\vec E=\vec F/q$. Dla ładunku punktowego $q$ w próżni $\vec E=(1/4\pi\epsilon_0)(q/r^2)\hat r$. Potencjał $V$ jest energią potencjalną na jednostkę ładunku, a różnica potencjałów spełnia $\Delta V=-\int\vec E\cdot d\vec l$; w elektrostatyce $\vec E=-\nabla V$. Pole wskazuje kierunek siły na dodatni ładunek, a potencjał jest skalarem, co często upraszcza obliczenia.
+
+Strumień pola przez powierzchnię to $\Phi_E=\int\vec E\cdot d\vec A$. Prawo Gaussa mówi, że strumień przez dowolną zamkniętą powierzchnię jest równy ładunkowi wewnątrz podzielonemu przez przenikalność próżni: $\oint\vec E\cdot d\vec A=Q_{\rm wew}/\epsilon_0$. Prawo jest zawsze prawdziwe w elektrostatyce, lecz szczególnie użyteczne obliczeniowo przy symetrii sferycznej, cylindrycznej lub płaskiej. Ładunki poza powierzchnią mogą zmieniać pole lokalne, ale ich wkład do całkowitego strumienia zamkniętej powierzchni jest zerowy. W dielektryku trzeba uwzględnić przenikalność i rozróżnić ładunek swobodny od związanego.
+\odp Wyprowadź pole na zewnątrz naładowanej kuli z prawa Gaussa i odróżnij pole od potencjału.
+
+\topic{Dielektryk w polu elektrycznym: polaryzacja, elektrostrykcja, piezoelektryczność, ferroelektryczność i pojemność}{dielektryk}
+Dielektryk nie ma swobodnych nośników, które mogłyby przepływać przez materiał jak w przewodniku, ale zewnętrzne pole przesuwa ładunki związane lub orientuje trwałe dipole. Powstaje polaryzacja $\vec P$, czyli moment dipolowy na jednostkę objętości. Ładunki związane tworzą pole przeciwne do pola zewnętrznego, co w liniowym, jednorodnym dielektryku opisuje przenikalność względna $\epsilon_r$. W kondensatorze płaskim całkowicie wypełnionym dielektrykiem pojemność rośnie do $C=\epsilon_r\epsilon_0A/d$, a energia przy stałym napięciu wynosi $U=CV^2/2$.
+
+Elektrostrykcja jest zmianą wymiarów materiału pod wpływem pola, zwykle proporcjonalną do kwadratu pola. Piezoelektryczność oznacza sprzężenie odkształcenia z polaryzacją: nacisk może wytworzyć napięcie, a pole może wywołać odkształcenie. W ferroelektrykach istnieje spontaniczna polaryzacja, którą można przełączać polem; zależność polaryzacji od pola wykazuje histerezę. Efekty te wykorzystuje się w czujnikach, przetwornikach i pamięciach. Należy rozróżnić dielektryczną polaryzację indukowaną, własności piezoelektryczne i uporządkowanie ferroelektryczne; nie każdy dielektryk wykazuje dwa ostatnie zjawiska.
+\odp Opisz, jak dielektryk zmienia pojemność kondensatora, i podaj różnicę między piezoelektrykiem a ferroelektrykiem.
+
+\topic{Klasyczny model przewodnictwa elektrycznego}{drude}
+Klasyczny model Drudego traktuje elektrony przewodnictwa w metalu jako gaz swobodnych cząstek, które między zderzeniami przyspiesza pole elektryczne, a zderzenia z jonami sieci losują ich kierunek. Bez pola ruch termiczny nie daje średniego prądu, ponieważ prędkości znoszą się statystycznie. W polu pojawia się niewielka prędkość dryfu $\vec v_d$ przeciwnie skierowana do pola dla elektronów. Gęstość prądu wynosi $\vec j=nq\vec v_d$; po uwzględnieniu średniego czasu relaksacji $\tau$ otrzymuje się przewodnictwo $\sigma=nq^2\tau/m$ i lokalne prawo Ohma $\vec j=\sigma\vec E$.
+
+Model wyjaśnia jakościowo opór, przewodnictwo i zależność od czasu między zderzeniami. Ogrzewanie zwiększa drgania sieci i zwykle skraca $\tau$, przez co opór metali rośnie. W metalu klasycznym przewidywania ilościowe, np. udział elektronów w cieple właściwym, są niepoprawne; poprawny opis wymaga mechaniki kwantowej i statystyki Fermiego. Model nie oznacza, że elektrony dryfują z prędkością sygnału: dryf jest mały, natomiast zmiana pola elektromagnetycznego rozchodzi się w obwodzie szybko. Rozróżnienie prędkości dryfu i prędkości propagacji sygnału jest istotne.
+\odp Wyprowadź jakościowo zależność $\sigma\propto\tau$ i wskaż jedno ograniczenie klasycznej teorii Drudego.
+
+\topic{Prawo Ohma. Siła elektromotoryczna. Prawa Kirchhoffa. Praca i moc prądu}{obwody}
+Prawo Ohma dla elementu omowego ma postać $U=IR$, a lokalnie $\vec j=\sigma\vec E$. Opór przewodnika o długości $L$ i przekroju $A$ wynosi $R=\rho L/A$. Siła elektromotoryczna źródła, $\mathcal E$, jest pracą sił nieelektrostatycznych przypadającą na jednostkę ładunku, a nie siłą mechaniczną. Dla źródła o oporze wewnętrznym $r$ napięcie na zaciskach przy poborze prądu to $U=\mathcal E-Ir$.
+
+Pierwsze prawo Kirchhoffa wyraża zachowanie ładunku w węźle: algebraiczna suma prądów wynosi zero. Drugie wynika z bilansu energii w oczku: suma zmian potencjałów i sił elektromotorycznych po obiegu jest zerowa w obwodzie skupionym. Moc elektryczna wynosi $P=UI=I^2R=U^2/R$ dla opornika; praca w czasie $t$ to $W=Pt$. Efekt Joule’a zamienia energię elektryczną w wewnętrzną. Przy analizie obwodu należy ustalić kierunki prądów i znaki napięć; wynik ujemny oznacza kierunek przeciwny do założonego. Prawa Kirchhoffa wymagają, by rozmiary układu były małe wobec długości fali istotnych zmian.
+\odp Wyjaśnij różnicę między SEM a napięciem zaciskowym oraz uzasadnij prawa Kirchhoffa zasadami zachowania.
+
+\topic{Prawo Ampère’a, oddziaływanie przewodników z prądem. Indukcja elektromagnetyczna}{ampere}
+Pole magnetyczne przewodnika z prądem można wyznaczać z prawa Ampère’a. W magnetostatyce $\oint\vec B\cdot d\vec l=\mu_0I_{\rm obj}$; dla długiego prostego przewodnika symetria daje $B=\mu_0I/(2\pi r)$. Dwa równoległe przewodniki z prądami w tym samym kierunku przyciągają się, a z przeciwnymi kierunkami odpychają; siła na jednostkę długości wynosi $F/L=\mu_0I_1I_2/(2\pi d)$. Siła magnetyczna działa na poruszający się ładunek zgodnie z $q\vec v\times\vec B$.
+
+Zmiana strumienia magnetycznego przez obwód indukuje SEM. Prawo Faradaya-Lenza zapisuje się $\mathcal E=-d\Phi_B/dt$ (dla $N$ zwojów mnożymy przez $N$). Znak minus wyraża regułę Lenza: prąd indukowany przeciwdziała zmianie strumienia, która go wywołała, co jest zgodne z zachowaniem energii. Strumień może się zmieniać przez zmianę pola, powierzchni lub orientacji obwodu. Indukcja jest podstawą działania generatorów, transformatorów i hamulców elektromagnetycznych. Trzeba odróżnić pole magnetyczne statyczne od zmiennego pola elektrycznego indukowanego przez zmienne pole magnetyczne.
+\odp Zastosuj regułę prawej dłoni do pola przewodnika i regułę Lenza do poruszającego się magnesu.
+
+\topic{Materia w polu magnetycznym: diamagnetyzm, paramagnetyzm i ferromagnetyzm}{magnetyzm}
+Reakcję materii na pole magnetyczne opisuje podatność magnetyczna $\chi$ oraz magnetyzacja $\vec M$. Diamagnetyk wytwarza moment przeciwny do zewnętrznego pola, dlatego jest słabo odpychany; zjawisko występuje w każdej materii, choć może być maskowane przez silniejsze efekty. Paramagnetyk ma niesparowane momenty magnetyczne, które częściowo ustawiają się zgodnie z polem i powodują słabe przyciąganie. Ruch cieplny przeciwdziała uporządkowaniu, więc podatność paramagnetyczna zwykle maleje ze wzrostem temperatury.
+
+Ferromagnetyk wykazuje silne, nieliniowe namagnesowanie dzięki oddziaływaniom wymiennym i domenom magnetycznym. Domeny mogą być namagnesowane w różnych kierunkach, a pole zewnętrzne przesuwa ich granice i obraca magnetyzację. Po usunięciu pola może pozostać namagnesowanie szczątkowe; zależność od historii pola tworzy pętlę histerezy. Powyżej temperatury Curie uporządkowanie ferromagnetyczne zanika i materiał staje się paramagnetyczny. Ferromagnetyki stosuje się w rdzeniach, magnesach trwałych i nośnikach zapisu. Różnice tych zjawisk wynikają z odpowiedzi elektronów i uporządkowania momentów, a nie jedynie z obecności lub braku pola.
+\odp Porównaj znak i wielkość odpowiedzi dia-, para- i ferromagnetyka oraz objaśnij histerezę.
+
+\topic{Drgania swobodne i wymuszone w obwodach LC i RLC. Rezonans obwodu}{lc}
+W idealnym obwodzie LC energia wymienia się między kondensatorem i cewką. Dla ładunku kondensatora $q$ równanie ma postać $L\ddot q+q/C=0$, a częstość własna wynosi $\omega_0=1/\sqrt{LC}$. Energia $q^2/(2C)+Li^2/2$ pozostaje stała. Opór w obwodzie RLC rozprasza energię i tłumi drgania; równanie swobodne to $L\ddot q+R\dot q+q/C=0$. Zależnie od wartości oporu odpowiedź może być oscylacyjna lub aperiodyczna.
+
+Przy źródle sinusoidalnym impedancja szeregowego RLC ma moduł $|Z|=\sqrt{R^2+(\omega L-1/(\omega C))^2}$. Rezonans prądów występuje, gdy reaktancje indukcyjna i pojemnościowa się znoszą, $\omega_0=1/\sqrt{LC}$, a impedancja jest minimalna. Faza między napięciem źródła a prądem przechodzi przez zero. Rezystancja ogranicza prąd maksymalny i określa dobroć oraz szerokość rezonansu. Rezonans elektryczny wykorzystuje się w filtrach, odbiornikach i selekcji częstotliwości. Nie należy utożsamiać rezonansu szeregowego i równoległego: w układzie równoległym charakterystyka impedancji i prądu źródła jest inna.
+\odp Porównaj oscylator mechaniczny z obwodem RLC i wskaż analogie między masą, tłumieniem i sprężystością a $L$, $R$ i $1/C$.
+
+\topic{Zasada superpozycji fal: fale stojące i dudnienia}{superpozycja}
+Zasada superpozycji mówi, że w liniowym ośrodku wypadkowe wychylenie jest sumą wychyleń fal składowych. Dwie fale o tej samej częstotliwości, amplitudzie i kierunku przeciwnym mogą utworzyć falę stojącą. Powstają węzły o zerowym wychyleniu i strzałki o maksymalnej amplitudzie; odległość między sąsiednimi węzłami wynosi $\lambda/2$. Fala stojąca nie przenosi średnio energii wzdłuż ośrodka tak jak fala biegnąca, choć energia lokalnie oscyluje. Warunki brzegowe wyznaczają dozwolone mody i częstotliwości rezonansowe instrumentu lub struny.
+
+Dudnienia powstają z nałożenia fal o bliskich częstotliwościach. Ich amplituda zmienia się wolno z częstością dudnień $f_b=|f_1-f_2|$, podczas gdy szybkie oscylacje zachodzą w pobliżu średniej częstotliwości. Efekt służy do strojenia instrumentów i porównywania częstotliwości. Superpozycja obowiązuje przy liniowej odpowiedzi ośrodka; w nieliniowym ośrodku fale mogą oddziaływać i zmieniać widmo. Faza, kierunek propagacji i warunki brzegowe decydują o tym, czy obserwujemy wzmocnienie, wygaszenie, dudnienia czy falę stojącą.
+\odp Narysuj dwa przeciwbieżne przebiegi tworzące falę stojącą i wyjaśnij różnicę między węzłem a strzałką.
+
+\topic{Interferencja dwóch źródeł punktowych, doświadczenie Younga i interferometry}{interferencja}
+Interferencja to wynik superpozycji fal o stałej różnicy faz. Dla dwóch źródeł zgodnych fazowo wzmocnienie występuje, gdy różnica dróg $\Delta r=m\lambda$, a wygaszenie, gdy $\Delta r=(m+1/2)\lambda$. Dla źródeł o innej początkowej fazie warunki przesuwają się o tę różnicę faz. W dalekim polu dla odległości między szczelinami $d$ i kąta obserwacji $\theta$ różnica dróg wynosi w przybliżeniu $d\sin\theta$, a maksima spełniają $d\sin\theta=m\lambda$.
+
+W doświadczeniu Younga dwie szczeliny oświetlone spójnym światłem tworzą prążki na ekranie. Dla małych kątów odległość między prążkami wynosi $\Delta y\simeq\lambda L/d$, gdzie $L$ jest odległością ekranu. Natężenie zależy od różnicy faz; dla identycznych fal jest proporcjonalne do $\cos^2(\Delta\phi/2)$. Interferometr Michelsona dzieli wiązkę na ramiona i ponownie ją łączy; przesunięcie prążków pozwala mierzyć zmianę drogi optycznej z dużą precyzją. Spójność źródeł i stabilność układu są konieczne, aby prążki nie uśredniły się w czasie.
+\odp Wyprowadź warunek maksimów dla szczelin Younga i wyjaśnij, jak przesunięcie prążków mierzy zmianę drogi optycznej.
+
+\topic{Efekt Dopplera dla fal mechanicznych i elektromagnetycznych. Fala uderzeniowa}{doppler}
+Efekt Dopplera to zmiana obserwowanej częstotliwości spowodowana ruchem źródła i obserwatora. Dla fal mechanicznych częstotliwość zależy od ruchu względem ośrodka, który wyznacza prędkość fali. Przy zbliżaniu źródła i obserwatora odstęp między grzbietami maleje, a odbierana częstotliwość rośnie; przy oddalaniu jest odwrotnie. Dla nieruchomego ośrodka typowy zapis to $f'=f(v\pm v_o)/(v\mp v_s)$, ze znakami dobranymi do kierunków ruchu. W akustyce efekt wykorzystuje się m.in. w radarach prędkości i pomiarach przepływu.
+
+Dla światła w próżni nie ma wyróżnionego ośrodka. Wzdłuż linii ruchu relatywistyczny Doppler zawiera czynnik $\sqrt{(1+\beta)/(1-\beta)}$ przy zbliżaniu, gdzie $\beta=v/c$; jest istotny w astronomii i fizyce cząstek. Fala uderzeniowa powstaje, gdy źródło porusza się w ośrodku szybciej niż rozchodzą się zaburzenia, czyli przy liczbie Macha większej od jedności. Fronty fal nakładają się na stożku Macha; przykładem jest grom dźwiękowy. Fali uderzeniowej nie należy utożsamiać z samym efektem Dopplera, choć oba wynikają z relacji źródła do prędkości fali.
+\odp Odróżnij Dopplera akustycznego od optycznego i objaśnij warunek powstania stożka Macha.
+
+\topic{Widmo elektromagnetyczne i właściwości jego zakresów}{widmo}
+Widmo elektromagnetyczne obejmuje fale o różnych długościach i częstotliwościach, powiązanych relacją $c=\lambda f$ w próżni. Energia fotonu wynosi $E=hf=hc/\lambda$, dlatego wraz ze wzrostem częstotliwości rośnie energia pojedynczego kwantu. Umownie wyróżnia się fale radiowe, mikrofale, podczerwień, światło widzialne, ultrafiolet, promieniowanie rentgenowskie i gamma. Granice zakresów nie są ostre i mogą zależeć od konwencji.
+
+Fale radiowe służą komunikacji; mikrofale wykorzystuje się w radarach i ogrzewaniu dielektrycznym; podczerwień wiąże się z promieniowaniem cieplnym i spektroskopią drgań. Zakres widzialny odpowiada czułości ludzkiego oka i obejmuje światło o długościach około 400--700 nm. Ultrafiolet może inicjować reakcje fotochemiczne i powodować uszkodzenia biologiczne. Promieniowanie rentgenowskie przenika tkanki i umożliwia obrazowanie, a gamma powstaje m.in. w przemianach jądrowych. Promieniowanie jonizujące ma energię zdolną do jonizacji materii; ryzyko zależy od energii, dawki i sposobu pochłaniania. Wszystkie te zakresy są falami elektromagnetycznymi, lecz różnią się źródłami, oddziaływaniem i zastosowaniami.
+\odp Uporządkuj zakresy według częstotliwości i wyjaśnij związek energii fotonu z długością fali.
+
+\topic{Dyfrakcja światła: zasada Huygensa--Fresnela, szczelina Fraunhofera i siatka dyfrakcyjna}{dyfrakcja}
+Dyfrakcja jest odchyleniem od prostoliniowego obrazu promieni, gdy fala przechodzi przez szczelinę lub omija przeszkodę o rozmiarze porównywalnym z długością fali. Zasada Huygensa--Fresnela traktuje każdy punkt frontu falowego jako źródło fal wtórnych, których interferencja wyznacza nowy front. W dalekim polu, czyli w przybliżeniu Fraunhofera, rozkład natężenia wiąże się z transformatą przestrzenną apertury. Dla pojedynczej szczeliny szerokości $a$ minima spełniają $a\sin\theta=m\lambda$, dla niezerowych całkowitych $m$; obwiednia ma postać $I=I_0(\sin\beta/\beta)^2$, gdzie $\beta=\pi a\sin\theta/\lambda$.
+
+Siatka dyfrakcyjna ma wiele równoległych szczelin o okresie $d$ i daje maksima główne spełniające $d\sin\theta=m\lambda$. Większa liczba szczelin zwęża maksima i poprawia zdolność rozdzielczą, co pozwala rozdzielać długości fal. Dyfrakcja jest falowym zjawiskiem, a nie nieostrością przyrządu. W praktyce trzeba uwzględnić skończony rozmiar szczeliny, geometrię układu i polaryzację. Granica między optyką geometryczną a falową zależy od stosunku rozmiaru przeszkody do długości fali.
+\odp Porównaj obraz dyfrakcyjny pojedynczej szczeliny i siatki oraz wyprowadź warunek minimów szczeliny.
+
+\topic{Optyka geometryczna jako granica optyki falowej. Lupa, luneta i mikroskop}{optyka}
+Optyka geometryczna przybliża światło promieniami, gdy długość fali jest znacznie mniejsza od wymiarów przeszkód i elementów układu. Promienie zmieniają kierunek zgodnie z prawem odbicia i prawem Snelliusa $n_1\sin\theta_1=n_2\sin\theta_2$. W granicy falowej światło może ulegać dyfrakcji, a obraz ogranicza dyfrakcyjna zdolność rozdzielcza; dlatego optyka geometryczna nie wyjaśnia wszystkich szczegółów obrazu.
+
+Lupa jest soczewką skupiającą, która tworzy pozorny, prosty i powiększony obraz przedmiotu umieszczonego wewnątrz ogniskowej. Powiększenie kątowe zależy od ogniskowej i przyjętej odległości dobrego widzenia. Luneta składa się z obiektywu o długiej ogniskowej i okularu o krótkiej; powiększenie kątowe w przybliżeniu wynosi $|f_{\rm ob}/f_{\rm ok}|$. Mikroskop wykorzystuje krótkoogniskowy obiektyw, który tworzy powiększony obraz rzeczywisty, oraz okular działający jak lupa. Zdolność rozdzielcza zależy od długości fali i apertury numerycznej, nie tylko od powiększenia. Przyrząd może więc powiększać obraz bez ujawniania dodatkowych szczegółów.
+\odp Opisz tworzenie obrazu w lunecie i mikroskopie oraz odróżnij powiększenie od zdolności rozdzielczej.
+
+\topic{Oddziaływanie światła z ośrodkiem: odbicie, załamanie, całkowite odbicie i dyspersja}{osrodek}
+Na granicy dwóch ośrodków część światła odbija się, a część załamuje. Prawo odbicia mówi, że kąt odbicia równy jest kątowi padania; promienie i normalna leżą w jednej płaszczyźnie. Kierunek załamania opisuje prawo Snelliusa, a współczynnik załamania $n=c/v$ określa prędkość fazową w ośrodku. Przy przejściu do ośrodka o większym $n$ promień załamuje się ku normalnej. Gdy światło biegnie z ośrodka optycznie gęstszego do rzadszego, może nastąpić całkowite wewnętrzne odbicie dla kąta większego od krytycznego, $\sin\theta_c=n_2/n_1$.
+
+Dyspersja to zależność współczynnika załamania od częstotliwości lub długości fali. W dyspersji normalnej zwykle $n$ maleje ze wzrostem długości fali w widzialnym zakresie; dlatego pryzmat rozdziela barwy. W pobliżu pasm absorpcji dyspersja może być anomalna, a absorpcja i faza ośrodka silnie zależą od częstotliwości. Ośrodek może także pochłaniać, rozpraszać lub opóźniać światło. Całkowite odbicie stanowi zasadę działania światłowodów, ale w rzeczywistych włóknach trzeba uwzględnić straty i warunki propagacji modów.
+\odp Wyprowadź kąt graniczny i wyjaśnij, dlaczego światło białe rozszczepia się w pryzmacie.
+
+\topic{Polaryzacja fal elektromagnetycznych: prawo Malusa, kąt Brewstera i dwójłomność}{polaryzacja}
+Fala elektromagnetyczna jest poprzeczna: wektory pola elektrycznego i magnetycznego są prostopadłe do kierunku propagacji. Światło nie spolaryzowane ma szybko zmienny, losowy kierunek pola elektrycznego w płaszczyźnie poprzecznej; polaryzator wybiera określony kierunek drgań. Dla światła liniowo spolaryzowanego przechodzącego przez analizator prawo Malusa daje $I=I_0\cos^2\theta$, gdzie $\theta$ jest kątem między kierunkiem polaryzacji a osią analizatora.
+
+Przy odbiciu od granicy dielektryków, dla kąta Brewstera promień odbity i załamany są prostopadłe, a światło odbite jest całkowicie spolaryzowane liniowo. Zachodzi $\tan\theta_B=n_2/n_1$. W krysztale dwójłomnym współczynnik załamania zależy od polaryzacji i kierunku, przez co fala rozdziela się na promień zwyczajny i nadzwyczajny. Dwójłomność indukowana może powstać pod wpływem naprężenia lub pola elektrycznego; efekt elektrooptyczny umożliwia modulację światła. Aktywność optyczna obraca płaszczyznę polaryzacji i występuje m.in. w substancjach chiralnych. Zjawiska polaryzacyjne pozwalają badać strukturę materiałów oraz naprężenia.
+\odp Zastosuj prawo Malusa i wyjaśnij geometryczną konstrukcję kąta Brewstera.
+
+\topic{Naturalna szerokość linii widmowych, czas życia stanów wzbudzonych i stany metastabilne}{widmowe}
+Linia widmowa nie jest idealnie ostra. Jednym z fundamentalnych źródeł jej szerokości jest skończony czas życia stanu wzbudzonego. Zasada nieoznaczoności energia--czas prowadzi jakościowo do relacji $\Delta E\,\Delta t\sim\hbar$, więc krótszy czas życia oznacza większą niepewność energii i szerszą linię naturalną. Dla zaniku wykładniczego profil naturalny jest lorentzowski; szerokość zależy od sumy szybkości przejść, które opróżniają stan.
+
+Czas życia to średni czas przed spontanicznym przejściem, często rzędu nanosekund dla dozwolonych przejść optycznych, choć zależy od układu. Stan metastabilny ma znacznie dłuższy czas życia, ponieważ przejście do niższego stanu jest zabronione przez reguły wyboru lub silnie mało prawdopodobne. Metastabilność umożliwia akumulację obsadzenia i jest ważna w działaniu laserów. W rzeczywistym pomiarze obserwowana linia może być dodatkowo poszerzona przez ruch Dopplera, zderzenia, pole zewnętrzne oraz ograniczoną rozdzielczość aparatury. Należy odróżniać szerokość naturalną od poszerzeń instrumentalnych i środowiskowych.
+\odp Powiąż czas życia z naturalną szerokością linii i wyjaśnij, dlaczego stan metastabilny jest użyteczny w laserze.
+
+\section{Fizyka teoretyczna — potwierdzone pytania}
+
+\topic{Funkcja Lagrange'a i równania Lagrange'a na przykładzie oscylatora harmonicznego}{lagrange}
+Mechanika Lagrange'a opisuje układ przez współrzędne uogólnione $q_i$ oraz funkcję Lagrange'a $L=T-V$, różnicę energii kinetycznej i potencjalnej. Równania ruchu wynikają z zasady stacjonarnego działania $S=\int L\,dt$ i mają postać $\frac{d}{dt}(\partial L/\partial\dot q_i)-\partial L/\partial q_i=0$. Zaletą formalizmu jest brak konieczności rozkładania wszystkich sił więzów na składowe; współrzędne dobiera się do geometrii ograniczeń.
+
+Dla oscylatora harmonicznego o masie $m$, stałej sprężystości $k$ i wychyleniu $x$ mamy $T=m\dot x^2/2$, $V=kx^2/2$, a zatem $L=m\dot x^2/2-kx^2/2$. Podstawienie do równania Eulera--Lagrange'a daje $m\ddot x+kx=0$. Rozwiązanie $x(t)=A\cos(\omega_0t)+B\sin(\omega_0t)$ ma częstość własną $\omega_0=\sqrt{k/m}$; stałe określają warunki początkowe. Równanie Lagrange'a można rozwiązywać analitycznie dla prostych układów, a dla bardziej złożonych numerycznie. Symetrie Lagrangianu prowadzą do praw zachowania: brak jawnej zależności od czasu wiąże się z zachowaniem energii, a niezmienniczość względem przesunięć z zachowaniem pędu.
+\odp Umiej wyznaczyć $L$ i przejść od niego do równania Newtona dla oscylatora.
+
+\topic{Stopnie swobody, współrzędne i prędkości uogólnione: punkt na powierzchni kuli}{stopnie}
+Stopnie swobody to liczba niezależnych parametrów potrzebnych do określenia konfiguracji układu po uwzględnieniu więzów. Punkt materialny w przestrzeni ma trzy stopnie swobody; ograniczenie do powierzchni kuli $r=R$ zmniejsza ich liczbę do dwóch. Wygodnymi współrzędnymi uogólnionymi są kąty sferyczne $\theta$ i $\varphi$. Nie są one długościami, lecz określają położenie w sposób dostosowany do więzu. Prędkości uogólnione to ich pochodne czasowe $\dot\theta,\dot\varphi$.
+
+Wektor położenia można zapisać $\vec r=R(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$. Dla stałego $R$ energia kinetyczna wynosi $T=\frac12mR^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)$. Jeśli potencjał grawitacyjny względem osi pionowej przyjmiemy jako $V=mgR\cos\theta$, to $L=T-V$. Równania Lagrange'a dla $\theta$ i $\varphi$ opisują swobodny ruch po powierzchni przy reakcji więzu ukrytej w ograniczeniu. Ponieważ $\varphi$ nie występuje jawnie w $L$, pęd uogólniony $p_\varphi=\partial L/\partial\dot\varphi=mR^2\sin^2\theta\dot\varphi$ jest zachowany; odpowiada to zachowaniu składowej momentu pędu wokół osi pionowej.
+\odp Policz liczbę stopni swobody przed i po nałożeniu więzu oraz wyjaśnij konsekwencję cykliczności kąta $\varphi$.
+
+\topic{Funkcja Hamiltona i równania Hamiltona na przykładzie oscylatora harmonicznego}{hamilton}
+Formalizm Hamiltona używa współrzędnych uogólnionych $q_i$ i pędów kanonicznych $p_i=\partial L/\partial\dot q_i$. Hamiltonian definiuje transformacja Legendre'a $H=\sum_i p_i\dot q_i-L$; często odpowiada całkowitej energii, ale wymaga to odpowiedniej postaci Lagrangianu i braku jawnej zależności od czasu. Równania Hamiltona są równaniami pierwszego rzędu: $\dot q_i=\partial H/\partial p_i$, $\dot p_i=-\partial H/\partial q_i$. Zamiast jednego równania drugiego rzędu otrzymujemy parę równań dla położenia i pędu.
+
+Dla oscylatora $L=m\dot x^2/2-kx^2/2$ pęd kanoniczny wynosi $p=m\dot x$. Po transformacji otrzymujemy $H=p^2/(2m)+kx^2/2$. Równania Hamiltona dają $\dot x=p/m$ oraz $\dot p=-kx$, a po połączeniu $m\ddot x+kx=0$. Hamiltonian jest tu sumą energii kinetycznej i potencjalnej, stałą w czasie. Przestrzeń fazowa ma osie $x,p$; trajektorie oscylatora są krzywymi stałego $H$, w tym przypadku elipsami. Formalizm Hamiltona jest podstawą mechaniki statystycznej i kanonicznej, a w odpowiedniej transformacji prowadzi do mechaniki kwantowej.
+\odp Przejdź od Lagrangianu oscylatora do Hamiltonianu i pokaż, że równania Hamiltona odtwarzają równanie ruchu.
+
+\section*{Bibliografia i uwagi}
+\begin{itemize}
+\item Wydział Fizyki i Astronomii Uniwersytetu Wrocławskiego, \emph{Listy pytań na egzamin dyplomowy Fizyka I stopnia}, \url{https://wfa.uwr.edu.pl/wp-content/uploads/sites/216/2025/10/Pytania-lic-Fizyka-I-st.pdf}.
+\item D. Halliday, R. Resnick, J. Walker, \emph{Podstawy fizyki}.
+\item H. D. Young, R. A. Freedman, \emph{Sears i Zemansky. Fizyka uniwersytecka}.
+\item J. R. Taylor, \emph{Mechanika klasyczna}.
+\end{itemize}
+\end{document}
