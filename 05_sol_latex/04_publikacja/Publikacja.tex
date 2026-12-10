@@ -1,223 +1,289 @@
 \documentclass[prd,reprint,eqsecnum,nofootinbib]{revtex4-1}
+\usepackage{amsfonts,amsmath,amscd,amssymb,mathrsfs,hyperref,xcolor}
+\def\SO{\mathsf{SO}}
+\def\so{\mathsf{so}}
+\def\SU{\mathsf{SU}}
+\def\cP{{\cal P}}
+\def\cD{{\cal D}}
+\def\cC{{\cal C}}
+\def\cL{{\cal L}}
+\def\w{\omega}
+\def\v{\wedge}
 
-\usepackage{amsfonts,amsmath,amssymb,hyperref,xcolor}
-
-% Kolory audytu:
-% niebieski — poprawki językowe i przeredagowany tekst,
-% czerwony — poprawki i uzupełnienia merytoryczne,
-% zielony — fragmenty proponowane do usunięcia.
+% Audit markup: blue = language edits, red = substantive corrections/additions,
+% green = source wording proposed for deletion.
 \newcommand{\lang}[1]{\textcolor{blue}{#1}}
 \newcommand{\science}[1]{\textcolor{red}{#1}}
 \newcommand{\cut}[1]{\textcolor{green!45!black}{#1}}
 
 \begin{document}
-
-\title{Local Maxwell Symmetry and Gravity: A Corrected Cosmological Analysis}
-
+\title{Local Maxwell Symmetry and Gravity: An Audited Cosmological Analysis}
 \author{Hermione Granger}
 \email{hermione@hogwarts.example.invalid}
-\affiliation{Department of Theoretical Magic, Hogwarts School of Mathematical Physics (fictional)}
-
+\affiliation{Department of Theoretical Physics, Hogwarts School of Mathematical Physics (fictional)}
 \author{Luna Lovegood}
 \email{luna@hogwarts.example.invalid}
-\affiliation{Department of Theoretical Magic, Hogwarts School of Mathematical Physics (fictional)}
-
+\affiliation{Department of Theoretical Physics, Hogwarts School of Mathematical Physics (fictional)}
 \date{\today}
 
-\begin{abstract}
-\lang{We revisit a cosmological reduction of a gravitational model obtained by gauging an AdS--Maxwell algebra. We discuss the shifted Lorentz connection, the non-compact gauge sector, and the conditions required for an isotropic configuration to behave as radiation. We correct the scale-factor solutions for a conserved radiation source and a cosmological constant, give an analytic benchmark for numerical integration, and identify checks needed for a future numerical study of the coupled gauge--gravity equations. The names and institutional affiliation in this revision are fictional.}
+\begin{abstract}\noindent
+\lang{We discuss physical aspects of a theory obtained by gauging the AdS--Maxwell symmetry. The theory combines an Einstein gravitational sector with a Yang--Mills-type field associated with a non-compact Lorentz gauge group. A shifted connection suggests a possible two-tetrad interpretation, which requires an additional independent field rather than following automatically from the connection. We revisit the spatially flat cosmological reduction, identify the assumptions behind its radiation interpretation, correct the scale-factor solutions for a conserved radiation source, and give an analytic benchmark for numerical work.}
 \end{abstract}
-
 \maketitle
 
 \section{Introduction}
 
-\lang{The Maxwell algebra extends the Poincaré algebra by antisymmetric tensor generators. Gauged extensions provide a framework in which gravitational and additional gauge connections coexist. Here we revisit a spatially flat cosmological reduction of an AdS--Maxwell-inspired model, with particular attention to the consistency of its Friedmann solutions and to the interpretation of its gauge-field stress tensor.}
+\lang{The Maxwell symmetry extends the Poincar\'e symmetry by antisymmetric tensor generators and arises in the description of fields in a constant electromagnetic background \cite{Bacry:1970ye,Schrader:1972zd}. It is of interest from an algebraic point of view because it evades a well-known obstruction to central extensions of the Poincar\'e algebra (see, e.g., \cite{Galindo:1967,Soroka:2011tc,Gomis:2009dm}).}
 
-\lang{Color key: blue text marks language edits or rewritten exposition; red text marks substantive corrections, qualifications, and additions; green text marks source material proposed for deletion.}
+\lang{Although the Maxwell symmetry has received comparatively little attention, systems in constant electromagnetic backgrounds occur in many areas of physics. Since canonical noncommutativity is closely related to quantum systems in such backgrounds (for a review, see \cite{Douglas:2001ba}), the symmetry may also be relevant to noncommutative field theories \cite{Doplicher:1994tu}. Possible applications, including to the quantum Hall effect, remain speculative and are not pursued here.}
 
-\section{Gauge sector and scope}
+\lang{This article studies the construction and properties of theories with local Maxwell invariance. Section II recalls the gauged theory and its field equations; Section III discusses a possible relation to bimetric gravity; Section IV revisits a simple cosmological reduction. The original cosmological gauge-field ansatz is justified in the appendix. Blue text marks language edits, red text marks substantive corrections or qualifications, and green text marks source material proposed for deletion. The replacement authors and affiliation are fictional.}
 
-\lang{Let $e^a$ be a tetrad, $\omega^{ab}$ a Lorentz connection, and $h^{ab}$ an additional antisymmetric-tensor-valued one-form. Define the shifted connection}
-\begin{equation}
-  \varpi^{ab}=\omega^{ab}+h^{ab}.
-\end{equation}
-\science{In the conventions used here, the curvature of this connection is}
-\begin{equation}
-  H^{ab}=d\varpi^{ab}+\varpi^a{}_c\wedge\varpi^{cb}.
-\end{equation}
-\science{Factors of $i$, signs, and normalizations depend on the algebra and generator conventions. They must be fixed consistently before deriving the field equations.}
+\section{Gauged Maxwell theory}
 
-\lang{The model contains an Einstein--Cartan gravitational sector and curvature-quadratic terms for the shifted connection. The contraction using the Lorentz-algebra metric has the indefinite-signature issue associated with a non-compact internal gauge group.}
-\science{Care is required when classifying terms as topological. In four dimensions the Euler/Pontryagin-type density uses an antisymmetric spacetime contraction, for example
-$\epsilon^{\mu\nu\rho\sigma}\epsilon_{abcd}
-H^{ab}_{\mu\nu}H^{cd}_{\rho\sigma}$.
-A contraction such as
-$\epsilon_{abcd}H^{ab}_{\mu\nu}H^{cd\,\mu\nu}$
-is not that density merely because it contains the internal tensor
-$\epsilon_{abcd}$. Its metric variation must be evaluated using the actual index contractions.}
-
-\cut{The blanket claim that every curvature-quadratic term involving the Maxwell curvature is topological and therefore has no effect on the equations of motion. That conclusion does not follow from the transformation rules alone.}
-
-\science{A second tetrad $f^a$ is an additional field, not a field automatically determined by the connection $\varpi$. Adding it may define an extended two-tetrad model, but identifying that model with a viable bimetric theory requires specifying its action, gauge transformations, and constraint structure.}
-
-\section{Homogeneous and isotropic reduction}
-
-\lang{Consider the spatially flat Friedmann--Robertson--Walker metric}
-\begin{equation}
-  ds^2=-N(t)^2dt^2+a(t)^2\delta_{ij}dx^i dx^j,
-  \qquad a(t)>0.
-\end{equation}
-\lang{A symmetry-compatible ansatz for the spatial components of the shifted connection is}
-\begin{equation}
-  \varpi_i{}^{0\alpha}=f(t)\delta_i^\alpha,
-  \qquad
-  \varpi_i{}^{\alpha\beta}=g(t)\epsilon_i{}^{\alpha\beta},
-  \qquad \alpha,\beta=1,2,3.
-\end{equation}
-\science{This ansatz is compatible with spatial isotropy, but its compatibility alone does not prove that it is the most general invariant connection. A full classification must consider temporal components, compensating gauge transformations, residual gauge freedom, and the allowed global gauge transformations.}
-
-\lang{If the reduced matter source is covariantly conserved and its stress tensor is traceless, then its equation of state is $p=\varepsilon/3$. The continuity equation then gives}
-\begin{equation}
-  \dot{\varepsilon}+3H(\varepsilon+p)=0,
-  \qquad
-  \varepsilon=\frac{\mathcal C}{a^4},
-  \qquad H=\frac{\dot a}{a},
-\end{equation}
-\lang{where $\mathcal C$ is constant.}
-\science{These properties must be verified for the complete reduced action and its field equations. They do not follow solely from describing the connection as a massless Yang--Mills field. In particular, check that any internal dual contraction leaves the stress tensor traceless and that the proposed ansatz satisfies the gauge equations. The cosmological solution below is conditional on the radiation law $\varepsilon=\mathcal C/a^4$.}
-
-\section{Corrected Friedmann solutions}
-
-\science{Assume Einstein gravity with cosmological constant $\Lambda$ and a separately conserved radiation source $\varepsilon=\mathcal C/a^4$. Set}
-\begin{equation}
-  A=\frac{8\pi G\mathcal C}{3},
-  \qquad
-  \lambda=\frac{\Lambda}{3}.
-\end{equation}
-\science{The first Friedmann equation becomes}
-\begin{equation}
-  H^2=\frac{\dot a^2}{a^2}
-  =\lambda+\frac{A}{a^4}.
-  \label{eq:friedmann}
-\end{equation}
-\science{For $A>0$, define $x=a^2$. Equation~(\ref{eq:friedmann}) implies
-$\dot{x}^{\,2}=4(\lambda x^2+A)$; differentiating on a smooth branch gives
-$\ddot{x}=4\lambda x$. The solutions are}
+\lang{We begin with definitions and then recall results presented in \cite{Durka:2011nf}. The starting point is a generalization of Maxwell symmetry in which the Poincar\'e subalgebra is replaced by its anti-de Sitter counterpart. The resulting algebra, isomorphic to $\so(3,1)\oplus\so(3,2)$, has the form}
 \begin{align}
-  a(t)^2 &= 2\sqrt{A}\,(t-t_0),
-  && \lambda=0, \label{eq:flat}\\
-  a(t)^2 &= \sqrt{\frac{A}{|\lambda|}}\,
-  \sin\!\left(2\sqrt{|\lambda|}(t-t_0)\right),
-  && \lambda<0, \label{eq:negative}\\
-  a(t)^2 &= \sqrt{\frac{A}{\lambda}}\,
-  \sinh\!\left(2\sqrt{\lambda}(t-t_0)\right),
-  && \lambda>0. \label{eq:positive}
+[\mathcal{P}_{a},\mathcal{P}_{b}]&=i(\mathcal{M}_{ab}-\mathcal{Z}_{ab}),\nonumber\\
+[\mathcal{M}_{ab},\mathcal{M}_{cd}]&=-i(\eta_{ac}\mathcal{M}_{bd}+\ldots),\nonumber\\
+[\mathcal{M}_{ab},\mathcal{Z}_{cd}]&=-i(\eta_{ac}\mathcal{Z}_{bd}+\ldots),\nonumber\\
+[\mathcal{Z}_{ab},\mathcal{Z}_{cd}]&=-i(\eta_{ac}\mathcal{Z}_{bd}+\ldots),\nonumber\\
+[\mathcal{M}_{ab},\mathcal{P}_{c}]&=-i(\eta_{ac}\mathcal{P}_{b}-\eta_{bc}\mathcal{P}_{a}),\qquad
+[\mathcal{Z}_{ab},\mathcal{P}_{c}]=0,\label{eq:algebra}
 \end{align}
-\science{For $\lambda<0$, the sine branch applies only where $a^2>0$ and describes expansion followed by recollapse. For $\lambda>0$, the hyperbolic-sine branch describes an expanding solution emerging from $a=0$. When $\Lambda=0$, these equations give $a\propto(t-t_0)^{1/2}$, as expected for a flat radiation-dominated universe.}
+\lang{where the ellipses denote the three additional terms required by antisymmetry in $(ab)$ and $(cd)$. The original Maxwell algebra can be obtained by contraction, which removes $\mathcal{M}_{ab}$ from the first commutator and sets the right-hand side of the fourth commutator to zero \cite{Soroka:2006aj,Bonanos:2010fw,Lukierski:2010dy}.}
 
-\cut{The source expressions involving $\sqrt{\cos(\cdots)}$ for $\Lambda<0$ and $\sqrt{\cosh(\cdots)}$ for $\Lambda>0$. They do not solve Eq.~(\ref{eq:friedmann}) for a positive radiation constant. The corresponding functions are $\sin$ and $\sinh$, as in Eqs.~(\ref{eq:negative}) and (\ref{eq:positive}).}
-
-\science{The Friedmann constraint restricts the allowed energy density but does not establish stability or remove negative-energy modes. For a real flat-FRW solution, Eq.~(\ref{eq:friedmann}) requires
-$\varepsilon\geq 0$ when $\Lambda=0$,
-$\varepsilon\geq |\Lambda|/(8\pi G)$ when $\Lambda<0$, and
-$\varepsilon\geq-\Lambda/(8\pi G)$ when $\Lambda>0$. These are pointwise constraints on homogeneous solutions.}
-
-\section{Analytic benchmark and numerical procedure}
-
-\science{For $\lambda>0$, introduce dimensionless variables}
-\begin{equation}
-  \tau=\sqrt{\lambda}(t-t_0),
-  \qquad
-  X=x\sqrt{\frac{\lambda}{A}}.
+\lang{The gauge connection and curvature are defined by}
+\begin{equation}\label{eq:connection}
+\mathbb{A}_{\mu}=\frac12\omega_{\mu}{}^{ab}\mathcal{M}_{ab}+\frac1\ell e_{\mu}{}^a\mathcal{P}_a+\frac12h_{\mu}{}^{ab}\mathcal{Z}_{ab},
 \end{equation}
-\science{The expanding radiation solution then satisfies the initial-value problem}
-\begin{equation}
-  \frac{dX}{d\tau}=2\sqrt{1+X^2},
-  \qquad X(0)=0,
-  \qquad X(\tau)=\sinh(2\tau).
-  \label{eq:benchmark}
+\begin{equation}\label{eq:curvature}
+\mathbb{F}_{\mu\nu}=\partial_{\mu}\mathbb{A}_{\nu}-\partial_{\nu}\mathbb{A}_{\mu}-i[\mathbb{A}_{\mu},\mathbb{A}_{\nu}]
+=\frac12F_{\mu\nu}^{ab}\mathcal{M}_{ab}+\frac1\ell T_{\mu\nu}^a\mathcal{P}_a+\frac12G_{\mu\nu}^{ab}\mathcal{Z}_{ab}.
 \end{equation}
-\science{The closed-form solution in Eq.~(\ref{eq:benchmark}) is an analytic benchmark for a numerical ODE solver. A reproducible test can integrate the differential equation on $0\leq\tau\leq2$ with successively tighter absolute and relative tolerances, then report the maximum error against $\sinh(2\tau)$. The constraint residual}
-\begin{equation}
-  \mathcal R(\tau)=
-  \left(\frac{dX}{d\tau}\right)^2-4(1+X^2)
+\lang{The component curvatures are}
+\begin{align}
+F_{\mu\nu}^{ab}&=R_{\mu\nu}^{ab}+\frac1{\ell^2}(e_\mu^ae_\nu^b-e_\nu^ae_\mu^b),\label{eq:F}\\
+T_{\mu\nu}^a&=D^\omega_\mu e_\nu^a-D^\omega_\nu e_\mu^a,\label{eq:T}\\
+G_{\mu\nu}^{ab}&=D^\omega_\mu h_\nu^{ab}-D^\omega_\nu h_\mu^{ab}-\frac1{\ell^2}(e_\mu^ae_\nu^b-e_\nu^ae_\mu^b)\nonumber\\
+&\quad +(h_\mu^{ac}h_{\nu c}{}^b-h_\nu^{ac}h_{\mu c}{}^b).\label{eq:G}
+\end{align}
+\lang{Here $D^\omega_\mu(\cdot)=\partial_\mu(\cdot)-i[\omega_\mu,(\cdot)]$ is the Lorentz-covariant derivative.}
+
+\lang{Under local Lorentz and Maxwell transformations, with parameters $\lambda^{ab}$ and $\tau^{ab}$, respectively, the fields transform as}
+\begin{align}
+\delta h_\mu^{ab}&=D^\omega_\mu\tau^{ab}+h_\mu^{ac}(\lambda+\tau)_c{}^b+h_\mu^{bc}(\lambda+\tau)^a{}_c,\label{eq:delta-h}\\
+\delta\omega_\mu^{ab}&=D^\omega_\mu\lambda^{ab},\label{eq:delta-w}\\
+\delta e_\mu^a&=-\lambda^a{}_b e_\mu^b.\label{eq:delta-e}
+\end{align}
+\lang{The curvature components transform homogeneously:}
+\begin{align}
+\delta G_{\mu\nu}^{ab}&=-[\tau,F_{\mu\nu}]^{ab}-[(\lambda+\tau),G_{\mu\nu}]^{ab},\label{eq:delta-G}\\
+\delta F_{\mu\nu}^{ab}&=-[\lambda,F_{\mu\nu}]^{ab},\label{eq:delta-F}\\
+\delta T_{\mu\nu}^{a}&=-\lambda^a{}_bT_{\mu\nu}^{b}.\label{eq:delta-T}
+\end{align}
+\lang{Local translations are omitted here; as in the original construction, they are associated with general coordinate invariance and are not treated as an independent invariance of the action.}
+
+\lang{The standard invariant gravitational four-form is the Einstein--Cartan action with a cosmological term,}
+\begin{equation}\label{eq:SE}
+S_E=\frac1{64\pi G}\int d^4x\,\epsilon_{abcd}\left(R_{\mu\nu}{}^{ab}e_\rho^ce_\sigma^d-\frac\Lambda3e_\mu^ae_\nu^be_\rho^ce_\sigma^d\right)\epsilon^{\mu\nu\rho\sigma}.
 \end{equation}
-\science{should also be monitored.}
+\science{The original assertion that all curvature-quadratic terms containing $G$ are topological is too broad without specifying the spacetime and internal contractions. A four-dimensional Euler/Pontryagin density requires the appropriate antisymmetric spacetime contraction (for example, a wedge product of curvature two-forms). A metric contraction such as $e\,G_{\mu\nu}^{ab}G^{\mu\nu cd}\epsilon_{abcd}$ is not automatically topological and can contribute to the metric field equations. The statements below concern the explicit actions displayed, not every possible invariant quadratic term.}
 
-\begin{center}
-\begin{tabular}{c|c}
-$\tau$ & exact $X(\tau)=\sinh(2\tau)$\\
-\hline
-$0$   & $0$\\
-$0.5$ & $1.175201$\\
-$1$   & $3.626860$\\
-$1.5$ & $10.017875$\\
-$2$   & $27.289917$
-\end{tabular}
-\end{center}
+\lang{Two invariant curvature terms considered in \cite{Soroka:2011tc,Durka:2011nf} are}
+\begin{align}
+S_1&=-\frac1{4\varrho_1}\int d^4x\,e\,(F_{\mu\nu}{}^{ab}+G_{\mu\nu}{}^{ab})(F^{\mu\nu}{}_{ab}+G^{\mu\nu}{}_{ab}),\label{eq:S1}\\
+S_2&=-\frac1{4\varrho_2}\int d^4x\,e\,(F_{\mu\nu}{}^{ab}+G_{\mu\nu}{}^{ab})(F^{\mu\nu cd}+G^{\mu\nu cd})\epsilon_{abcd},\label{eq:S2}
+\end{align}
+\lang{where $\varrho_1$ and $\varrho_2$ are dimensionless couplings. Since $F+G$ is the curvature of $\varpi_\mu{}^{ab}=\omega_\mu{}^{ab}+h_\mu{}^{ab}$, the total action can be written}
+\begin{align}
+S&=S_E+S_1+S_2\nonumber\\
+&=\frac1{64\pi G}\int d^4x\,\epsilon_{abcd}\left(R_{\mu\nu}{}^{ab}e_\rho^ce_\sigma^d-\frac\Lambda3e_\mu^ae_\nu^be_\rho^ce_\sigma^d\right)\epsilon^{\mu\nu\rho\sigma}\nonumber\\
+&\quad-\frac14\int d^4x\,e\left(\frac1{\varrho_1}H_{\mu\nu}{}^{ab}H^{\mu\nu}{}_{ab}+\frac1{\varrho_2}H_{\mu\nu}{}^{ab}H^{\mu\nu cd}\epsilon_{abcd}\right),\label{eq:total-action}
+\end{align}
+\lang{where $H_{\mu\nu}{}^{ab}$ is the curvature of $\varpi$.}
 
-\science{The table contains analytic reference values, not the output of a numerical run. Numerical errors and step counts should be obtained by executing the integration; they are not inferred here. For $\lambda<0$, the expanding branch reaches a turnaround at finite scale factor. A numerical treatment should stop at the turnaround or evolve the second-order equation $\ddot{x}=4\lambda x$ through it while monitoring the Friedmann constraint.}
-
-\science{To investigate the original gauge model, one must integrate the reduced gauge equations together with the gravitational equations. Impose the lapse equation as an initial constraint, and independently monitor the gauge equations, energy conservation, and the constraint residual. Vary initial data and couplings, and distinguish numerical constraint drift from a physical exclusion of a solution. The analytic radiation solution is a benchmark, not a substitute for this coupled calculation.}
-
-\section{Constant-field solutions}
-
-\science{The reduced gauge equations in the original model also permit a simple analytic test. Suppose $f$ and $g$ are constant and $g\neq0$, and take $\varrho_1,\varrho_2$ to be real and nonzero. The constant-field limit of the $f$ equation gives}
-\begin{equation}
-  f=\frac{\varrho_1}{\varrho_2}g.
+\lang{Variation with respect to the tetrad gives Einstein equations with the gauge-field stress tensor, in the conventions of the source model,}
+\begin{equation}\label{eq:einstein}
+R_{\mu\nu}-\frac12g_{\mu\nu}R+\Lambda g_{\mu\nu}=8\pi G T_{\mu\nu},
 \end{equation}
-\science{Substitution into the constant-field $g$ equation yields}
-\begin{equation}
-  \left(\frac{\varrho_1}{\varrho_2}\right)^2=-\frac14.
+\begin{align}
+T_{\mu\nu}&=\frac1{\varrho_1}\left(H_{\mu\lambda}{}^{ab}H_\nu{}^\lambda{}_{ab}-\frac14g_{\mu\nu}H_{\lambda\sigma}{}^{ab}H^{\lambda\sigma}{}_{ab}\right)\nonumber\\
+&\quad+\frac1{\varrho_2}\left(H_{\mu\lambda}{}^{ab}H_\nu{}^\lambda{}^{cd}-\frac14g_{\mu\nu}H_{\lambda\sigma}{}^{ab}H^{\lambda\sigma cd}\right)\epsilon_{abcd}.\label{eq:stress}
+\end{align}
+\lang{The connection equation is}
+\begin{equation}\label{eq:YM}
+\nabla^\mu\left(\frac1{\varrho_1}H_{\mu\nu}{}^{ab}+\frac1{\varrho_2}\epsilon^{abcd}H_{\mu\nu cd}\right)=0,
 \end{equation}
-\science{There is therefore no such nontrivial real constant solution for real couplings. This conclusion is limited to the constant-field ansatz; it does not rule out time-dependent solutions. The special case $g=0$ must be analyzed separately rather than excluded by this argument.}
+\lang{where the derivative acts on spacetime indices through the metric-compatible connection and on algebra indices through $\varpi$. The torsion-free statement depends on the gravitational field equations and assumptions of the first-order variation. A non-compact gauge group raises both quantum unitarity and classical energy-sign concerns \cite{Hsu:1980zt}; the sign of the energy is not positive definite for arbitrary field configurations.}
+
+\section{Bi-metric interpretation}
+
+\lang{The transformation law of $\varpi$ has a formal resemblance to that of a Lorentz connection. One may therefore introduce a second, independent tetrad one-form $f^a$ and define its torsion by}
+\begin{equation}\label{eq:torsion-f}
+df^a+\varpi^a{}_b\wedge f^b=\tau^a.
+\end{equation}
+\lang{An Einstein--Cartan term constructed from $f$ and $\varpi$ is}
+\begin{equation}\label{eq:SEprime}
+S_{E'}=\frac1{64\pi G'}\int d^4x\,\epsilon_{abcd}\left(H_{\mu\nu}{}^{ab}f_\rho^cf_\sigma^d-\frac{\Lambda'}3f_\mu^af_\nu^bf_\rho^cf_\sigma^d\right)\epsilon^{\mu\nu\rho\sigma}.
+\end{equation}
+\lang{The sum $S_E+S_{E'}$ resembles the first-order $f-g$ models of Isham, Salam, and Strathdee \cite{Isham:1971gm}; see also \cite{Banados:2008fi}. A contact interaction between the two tetrads is absent from these terms. Since the metrics $g_{\mu\nu}=e_\mu{}^ae_\nu{}^b\eta_{ab}$ and $q_{\mu\nu}=f_\mu{}^af_\nu{}^b\eta_{ab}$ are available, one can write a metric interaction such as}
+\begin{equation}\label{eq:contact}
+S_{\rm cont}=M^2\int d^4x\,(-g)^u(-q)^{1/2-u}V(g^{-1}q),
+\end{equation}
+\lang{where $(g^{-1}q)^\mu{}_\nu=g^{\mu\rho}q_{\rho\nu}$ and $V$ is a scalar built from this tensor. The allowed interaction and its degrees of freedom require a separate consistency analysis; the mere introduction of $f^a$ does not make it a field determined by $\varpi$. The relation to bimetric, brane-world, Kaluza--Klein, and noncommutative models is left for future study \cite{Damour:2002wu,Damour:2002ws,ArkaniHamed:2002sp,Blas:2005yk,Speziale:2010cf,Clifton:2011jh}.}
+
+\section{Example: a simple cosmological model}
+
+\lang{We now revisit the spatially flat Friedmann--Robertson--Walker (FRW) reduction of the action \eqref{eq:total-action}. The metric is}
+\begin{equation}\label{eq:FRW}
+ds^2=-N(t)^2dt^2+a(t)^2(dx^2+dy^2+dz^2),\qquad a(t)>0.
+\end{equation}
+\lang{Substitution into the Einstein action, omitting the (infinite) comoving spatial volume, gives}
+\begin{equation}\label{eq:SE-FRW}
+S_E=\frac1{8\pi G}\int dt\left(-\frac3N a\dot a^2-\Lambda a^3N\right).
+\end{equation}
+
+\lang{A symmetry-compatible ansatz for the spatial components of the shifted connection is}
+\begin{equation}\label{eq:ansatz}
+\varpi_i{}^{0\alpha}=f(t)\delta_i^\alpha,\qquad \varpi_i{}^{\alpha\beta}=g(t)\epsilon_i{}^{\alpha\beta},\qquad \alpha,\beta=1,2,3.
+\end{equation}
+\lang{The appendix derives this ansatz under the stated symmetry and gauge assumptions. Substitution into the two curvature actions gives}
+\begin{align}
+S_1&=\frac1{\varrho_1}\int dt\left[\frac{3a}{N}(\dot g^2-\dot f^2)+\frac{3N}{a}g^2(4f^2-g^2)\right],\label{eq:S1-FRW}\\
+S_2&=\frac1{\varrho_2}\int dt\left[\frac{12a}{N}\dot f\dot g-\frac{24N}{a}fg^3\right].\label{eq:S2-FRW}
+\end{align}
+\lang{The kinetic terms and potential are not bounded with a definite sign for all choices of fields and couplings, consistent with the non-compact gauge-sector concern. Varying with respect to the lapse and scale factor, and then setting $N=1$, gives}
+\begin{align}
+H^2-\frac\Lambda3&=\frac{8\pi G}{3\varrho_1}\left[\frac3{a^2}(\dot g^2-\dot f^2)-\frac3{a^4}g^2(4f^2-g^2)\right]\nonumber\\
+&\quad+\frac{8\pi G}{3\varrho_2}\left[\frac{12}{a^2}\dot f\dot g+\frac{24}{a^4}fg^3\right],\label{eq:Friedmann1}\\
+\frac{2\ddot a}{a}+H^2-\Lambda&=-\frac{8\pi G}{3\varrho_1}\left[\frac3{a^2}(\dot g^2-\dot f^2)-\frac3{a^4}g^2(4f^2-g^2)\right]\nonumber\\
+&\quad-\frac{8\pi G}{3\varrho_2}\left[\frac{12}{a^2}\dot f\dot g+\frac{24}{a^4}fg^3\right],\label{eq:Friedmann2}
+\end{align}
+\lang{where $H=\dot a/a$. Comparing with the standard flat-FRW equations, the reduced energy density is}
+\begin{align}
+\varepsilon&=\frac1{\varrho_1}\left[\frac3{a^2}(\dot g^2-\dot f^2)-\frac3{a^4}g^2(4f^2-g^2)\right]\nonumber\\
+&\quad+\frac1{\varrho_2}\left[\frac{12}{a^2}\dot f\dot g+\frac{24}{a^4}fg^3\right].\label{eq:rho}
+\end{align}
+\science{The original text identifies $p=\varepsilon/3$ because the field is massless Yang--Mills. That conclusion requires the complete stress tensor to be traceless and covariantly conserved in the conventions of the action; it must not be inferred solely from the name of the field. If these conditions hold, the continuity equation implies $\varepsilon=\mathcal C/a^4$.}
+\begin{equation}\label{eq:continuity}
+\dot\varepsilon+3H(\varepsilon+p)=0,\qquad p=\frac\varepsilon3\quad\Longrightarrow\quad \dot\varepsilon+4H\varepsilon=0,\qquad \varepsilon=\frac{\mathcal C}{a^4}.
+\end{equation}
+
+\science{For a separately conserved radiation source with $\mathcal C>0$, set $A=8\pi G\mathcal C/3$ and $\lambda=\Lambda/3$. The Friedmann constraint is}
+\begin{equation}\label{eq:radiation-Friedmann}
+H^2=\lambda+\frac{A}{a^4}.
+\end{equation}
+\science{Writing $x=a^2$ gives $\dot x^2=4(\lambda x^2+A)$ and, on a smooth branch, $\ddot x=4\lambda x$. The corresponding expanding solutions are}
+\begin{align}
+a(t)^2&=2\sqrt A\,(t-t_0),&&\lambda=0,\label{eq:sol-flat}\\
+a(t)^2&=\sqrt{\frac A{|\lambda|}}\sin\!\left(2\sqrt{|\lambda|}(t-t_0)\right),&&\lambda<0,\label{eq:sol-negative}\\
+a(t)^2&=\sqrt{\frac A\lambda}\sinh\!\left(2\sqrt\lambda(t-t_0)\right),&&\lambda>0.\label{eq:sol-positive}
+\end{align}
+\science{For $\lambda<0$, the sine solution is restricted to intervals where $a^2>0$ and reaches a maximum before recollapse. For $\lambda>0$, the displayed branch expands from $a=0$. These expressions replace the source's cosine and hyperbolic-cosine scale-factor formulas, which do not satisfy \eqref{eq:radiation-Friedmann} for positive radiation density.}
+\cut{\text{Source formulas: }a=C\sqrt{\cos(2\sqrt{|\Lambda|/3}(t-t_0))}\text{ for }\Lambda<0,\quad a=C\sqrt{\cosh(2\sqrt{|\Lambda|/3}(t-t_0))}\text{ for }\Lambda>0.}
+\science{The constraint imposes pointwise lower bounds on the radiation density: $\varepsilon\geq0$ for $\Lambda=0$, $\varepsilon\geq |\Lambda|/(8\pi G)$ for $\Lambda<0$, and $\varepsilon\geq-\Lambda/(8\pi G)$ for $\Lambda>0$. These restrictions on homogeneous solutions do not establish stability or eliminate negative-energy modes in the full gauge theory.}
+
+\lang{The reduced gauge equations quoted in the source are}
+\begin{align}
+\frac1{\varrho_1}\left[-(a\dot g)^{\displaystyle\cdot}+\frac4a gf^2-\frac2a g^3\right]-\frac1{\varrho_2}\left[(2a\dot f)^{\displaystyle\cdot}+\frac{12}a fg^2\right]&=0,\label{eq:g-eom}\\
+\frac1{\varrho_1}\left[(a\dot f)^{\displaystyle\cdot}+\frac4a g^2f\right]-\frac1{\varrho_2}\left[(2a\dot g)^{\displaystyle\cdot}+\frac4a g^3\right]&=0.\label{eq:f-eom}
+\end{align}
+\lang{On solutions, the continuity relation follows from these equations and the reduced energy expression:}
+\begin{equation}\label{eq:continuity-eom}
+\dot f\,\bigl[\text{left-hand side of }\eqref{eq:g-eom}\bigr]+\dot g\,\bigl[\text{left-hand side of }\eqref{eq:f-eom}\bigr]=0.
+\end{equation}
+\science{A numerical study of the original model should evolve the gauge equations together with the gravitational equations, impose the lapse equation as an initial constraint, and monitor the constraint residual and energy conservation. Numerical trajectories or error estimates must be reported only after an actual integration; the analytic radiation solution is a validation benchmark, not a result of integrating the coupled gauge system.}
+
+\lang{For constant $f$ and $g$, with $g\ne0$ and real nonzero couplings, the constant-field limit of \eqref{eq:f-eom} gives $f=(\varrho_1/\varrho_2)g$. Substitution into \eqref{eq:g-eom} then requires}
+\begin{equation}\label{eq:constant-condition}
+\left(\frac{\varrho_1}{\varrho_2}\right)^2=-\frac14.
+\end{equation}
+\science{Thus this restricted nontrivial constant-field solution does not exist for real couplings. The conclusion does not exclude time-dependent solutions; the separate case $g=0$ must also be analyzed independently.}
 
 \section{Conclusion}
 
-\science{For a separately conserved radiation source, the flat-FRW Friedmann equation is solved analytically by using $x=a^2$. The resulting branches are linear in time for $a^2$ when $\Lambda=0$, sinusoidal when $\Lambda<0$, and hyperbolic-sinusoidal when $\Lambda>0$. This corrects the scale-factor expressions in the earlier version.}
-
-\lang{The radiation solution is conditional on the full gauge sector producing a conserved, traceless stress tensor. A numerical study of the original model should evolve the gauge and gravitational variables together and monitor both the Einstein constraint and stress-energy conservation. The analytic solution above provides a code-validation benchmark, while the constant-field calculation rules out only one restricted class of real solutions.}
+\science{The AdS--Maxwell construction yields an Einstein sector coupled to a curvature-squared field built from the shifted connection. The non-compact internal group makes positivity and stability nontrivial, and the quadratic invariant with an internal $\epsilon_{abcd}$ contraction should not be called topological without checking its full spacetime contraction and variation. The two-tetrad interpretation is an extension with an independent tetrad, not an automatic consequence of the connection.}
+\science{Conditionally, if the reduced source is conserved and traceless, its energy density scales as $a^{-4}$. The flat-FRW Friedmann constraint then has the analytic branches \eqref{eq:sol-flat}--\eqref{eq:sol-positive}, correcting the source scale-factor expressions. Further work should solve the coupled gauge--gravity equations numerically while monitoring the lapse constraint, gauge equations, and conservation law.}
 
 \section*{Language-audit examples}
-
-\lang{The exposition has been rewritten for grammatical correctness and clarity. Examples of source phrases that should be replaced are shown below; blue text gives the corrected wording and green text marks the original wording proposed for deletion.}
+\lang{The following examples show selected English corrections in blue; the original phrases proposed for replacement appear in green.}
 \begin{itemize}
-  \item \cut{``from purely algebraic point of view''}
-        \quad\lang{``from a purely algebraic point of view''}
-  \item \cut{``to built the action''}
-        \quad\lang{``to construct the action''}
-  \item \cut{``much reacher''}
-        \quad\lang{``much richer''}
-  \item \cut{``spacial translations''}
-        \quad\lang{``spatial translations''}
-  \item \cut{``which ... exhibit the problems''}
-        \quad\lang{``which ... exhibits the problems''}
-  \item \cut{``in any of these perspective''}
-        \quad\lang{``in any of these perspectives''}
-  \item \cut{``in more details''}
-        \quad\lang{``in more detail''}
+\item \cut{``from purely algebraic point of view''} $\quad$\lang{``from a purely algebraic point of view''}
+\item \cut{``to built the action''} $\quad$\lang{``to construct the action''}
+\item \cut{``much reacher''} $\quad$\lang{``much richer''}
+\item \cut{``spacial translations''} $\quad$\lang{``spatial translations''}
+\item \cut{``which ... exhibit the problems''} $\quad$\lang{``which ... exhibits the problems''}
+\item \cut{``in any of these perspective''} $\quad$\lang{``in any of these perspectives''}
+\item \cut{``in more details''} $\quad$\lang{``in more detail''}
 \end{itemize}
 
-\begin{thebibliography}{9}
+\appendix*
+\section{Cosmological gauge field}
 
-\bibitem{Bacry:1970ye}
-H. Bacry, P. Combe, and J. L. Richard,
-Nuovo Cim. A \textbf{67}, 267 (1970).
+\lang{We derive the symmetry-compatible form of the gauge field on the flat FRW background. The spatial isometries form the three-dimensional Euclidean group, with generators satisfying}
+\begin{equation}\label{eq:euclidean-algebra}
+[R_i,R_j]=\epsilon_{ijk}R_k,\qquad [R_i,T_j]=\epsilon_{ijk}T_k,\qquad [T_i,T_j]=0.
+\end{equation}
+\lang{The associated Killing vector fields are}
+\begin{align}
+T_i&=\frac{\partial}{\partial x^i},\nonumber\\
+R_i&=\epsilon_{ijk}x^j\frac{\partial}{\partial x^k}.\label{eq:killing}
+\end{align}
+\lang{Invariance of the gauge field up to a gauge transformation requires}
+\begin{align}
+{\cal L}_{T_i}h_\mu^{ab}&=\partial_\mu\lambda_i^{(T)ab}+[h_\mu,\lambda_i^{(T)}]^{ab},\label{eq:translation-invariance}\\
+{\cal L}_{R_i}h_\mu^{ab}&=\partial_\mu\lambda_i^{(R)ab}+[h_\mu,\lambda_i^{(R)}]^{ab}.\label{eq:rotation-invariance}
+\end{align}
+\lang{The identity $[\mathcal L_X,\mathcal L_Y]=\mathcal L_{[X,Y]}$ imposes the integrability condition}
+\begin{equation}\label{eq:integrability}
+\mathcal L_X\lambda^{(Y)}-\mathcal L_Y\lambda^{(X)}-[\lambda^{(X)},\lambda^{(Y)}]=\lambda^{([X,Y])}.
+\end{equation}
+\lang{For translations this becomes}
+\begin{equation}\label{eq:translation-integrability}
+\partial_i\lambda_j^{(T)ab}-\partial_j\lambda_i^{(T)ab}-[\lambda_i^{(T)},\lambda_j^{(T)}]^{ab}=0.
+\end{equation}
+\science{Flatness alone does not imply that a gauge parameter vanishes; it implies local pure-gauge form under appropriate regularity and topology assumptions. One may choose a gauge in which the translation compensators vanish locally. In that gauge, the mixed integrability condition implies $\partial_i\lambda_j^{(R)ab}=0$, and the rotational compensators are constant and obey}
+\begin{equation}\label{eq:rotation-representation}
+[\lambda_i^{(R)},\lambda_j^{(R)}]^{ab}=\epsilon_{ijk}\lambda_k^{(R)ab}.
+\end{equation}
+\lang{Choosing the standard rotation generators embedded in $\SO(3,1)$,}
+\begin{equation}\label{eq:rotation-embedding}
+\lambda_i^{(R)\alpha\beta}=\epsilon_i{}^{\alpha\beta},\qquad \lambda_i^{(R)\alpha0}=0,\qquad \alpha,\beta=1,2,3,
+\end{equation}
+\lang{the invariance conditions reduce to spatial homogeneity and rotational covariance. The rotationally invariant spatial components have the form}
+\begin{equation}\label{eq:appendix-ansatz}
+h_j^{0\beta}=f(t)\delta_j^\beta,\qquad h_j^{\alpha\beta}=g(t)\epsilon_j{}^{\alpha\beta}.
+\end{equation}
+\science{The temporal component requires care: a component commuting with the rotation generators lies in their centralizer and need not vanish in every possible gauge or representation. The ansatz used in the main text sets temporal components to zero as a gauge/truncation choice; a claim of full generality requires an explicit classification of the centralizer and allowed gauge transformations.}
 
-\bibitem{Durka:2011nf}
-R. Durka, J. Kowalski-Glikman, and M. Szczachor,
-``Gauged AdS--Maxwell algebra and gravity,''
-arXiv:1107.4728 [hep-th].
+\begin{acknowledgments}
+\lang{The original authors thanked Sabine Hossenfelder for correspondence. The original work acknowledged support for J. Kowalski-Glikman from grant 182/N-QGG/2008/0, and for R. Durka from National Science Center grants N202 112740 and 2011/01/N/ST2/00409 and the European Human Capital Programme. The fictional author names in this audited classroom version do not imply that these acknowledgments refer to them.}
+\end{acknowledgments}
 
-\bibitem{Hsu:1980zt}
-J. P. Hsu and M. D. Xin,
-Phys. Rev. D \textbf{24}, 471 (1981).
-
-\bibitem{Isham:1971gm}
-C. J. Isham, A. Salam, and J. A. Strathdee,
-Phys. Rev. D \textbf{3}, 867 (1971).
-
+\begin{thebibliography}{99}
+\bibitem{Bacry:1970ye} H. Bacry, P. Combe, and J. L. Richard, ``Group-theoretical analysis of elementary particles in an external electromagnetic field. 1. The relativistic particle in a constant and uniform field,'' Nuovo Cim. A \textbf{67}, 267--299 (1970).
+\bibitem{Schrader:1972zd} R. Schrader, ``The Maxwell group and the quantum theory of particles in classical homogeneous electromagnetic fields,'' Fortsch. Phys. \textbf{20}, 701--734 (1972).
+\bibitem{Galindo:1967} A. Galindo, ``Lie algebra extensions of the Poincar\'e Algebra,'' J. Math. Phys. \textbf{8}, 768 (1967).
+\bibitem{Soroka:2011tc} D. V. Soroka and V. A. Soroka, ``Gauge semi-simple extension of the Poincar\'e group,'' arXiv:1101.1591 [hep-th].
+\bibitem{Gomis:2009dm} J. Gomis, K. Kamimura, and J. Lukierski, ``Deformations of Maxwell algebra and their Dynamical Realizations,'' JHEP \textbf{0908}, 039 (2009), arXiv:0906.4464 [hep-th].
+\bibitem{Douglas:2001ba} M. R. Douglas and N. A. Nekrasov, ``Noncommutative field theory,'' Rev. Mod. Phys. \textbf{73}, 977--1029 (2001), hep-th/0106048.
+\bibitem{Doplicher:1994tu} S. Doplicher, K. Fredenhagen, and J. E. Roberts, ``The quantum structure of space-time at the Planck scale and quantum fields,'' Commun. Math. Phys. \textbf{172}, 187--220 (1995), hep-th/0303037.
+\bibitem{Bonanos:2009wy} D. V. Soroka, V. A. Soroka, ``Maxwell Superalgebra and Superparticle in Constant Gauge Backgrounds,'' Phys. Rev. Lett. \textbf{104}, 090401 (2010), arXiv:0911.5072 [hep-th].
+\bibitem{deAzcarraga:2010sw} J. A. de Azcarraga, K. Kamimura, and J. Lukierski, ``Generalized cosmological term from Maxwell symmetries,'' Phys. Rev. D \textbf{83}, 124036 (2011), arXiv:1012.4402 [hep-th].
+\bibitem{Soroka:2006aj} D. V. Soroka and V. A. Soroka, ``Semi-simple extension of the (super)Poincare algebra,'' Adv. High Energy Phys. \textbf{2009}, 234147 (2009), hep-th/0605251.
+\bibitem{Bonanos:2010fw} D. V. Soroka and V. A. Soroka, ``Deformations of Maxwell Superalgebras and Their Applications,'' J. Math. Phys. \textbf{51}, 102301 (2010), arXiv:1005.3714 [hep-th].
+\bibitem{Lukierski:2010dy} J. Lukierski, ``Generalized Wigner-Inonu Contractions and Maxwell (Super)Algebras,'' Proc. Steklov Inst. Math. \textbf{272}, 1 (2011), arXiv:1007.3405 [hep-th].
+\bibitem{Durka:2011nf} R. Durka, J. Kowalski-Glikman, and M. Szczachor, ``Gauged AdS-Maxwell algebra and gravity,'' arXiv:1107.4728 [hep-th].
+\bibitem{Hsu:1980zt} J. P. Hsu and M. D. Xin, ``Incompatibility Of Unitarity And Gauge Symmetry In The Sl(2,c) Yang-mills Field Theory,'' Phys. Rev. D \textbf{24}, 471 (1981).
+\bibitem{Isham:1971gm} C. J. Isham, A. Salam, and J. A. Strathdee, ``F-dominance of gravity,'' Phys. Rev. D \textbf{3}, 867--873 (1971).
+\bibitem{Banados:2008fi} M. Banados, A. Gomberoff, D. C. Rodrigues, and C. Skordis, ``A Note on bigravity and dark matter,'' Phys. Rev. D \textbf{79}, 063515 (2009), arXiv:0811.1270 [gr-qc].
+\bibitem{Damour:2002wu} T. Damour, I. I. Kogan, and A. Papazoglou, ``Nonlinear bigravity and cosmic acceleration,'' Phys. Rev. D \textbf{66}, 104025 (2002), hep-th/0206044.
+\bibitem{Damour:2002ws} T. Damour and I. I. Kogan, ``Effective Lagrangians and universality classes of nonlinear bigravity,'' Phys. Rev. D \textbf{66}, 104024 (2002), hep-th/0206042.
+\bibitem{ArkaniHamed:2002sp} N. Arkani-Hamed, H. Georgi, and M. D. Schwartz, ``Effective field theory for massive gravitons and gravity in theory space,'' Annals Phys. \textbf{305}, 96--118 (2003), hep-th/0210184.
+\bibitem{Blas:2005yk} D. Blas, C. Deffayet, and J. Garriga, ``Global structure of bigravity solutions,'' Class. Quant. Grav. \textbf{23}, 1697--1719 (2006), hep-th/0508163.
+\bibitem{Speziale:2010cf} S. Speziale, ``Bi-metric theory of gravity from the non-chiral Plebanski action,'' Phys. Rev. D \textbf{82}, 064003 (2010), arXiv:1003.4701 [gr-qc].
+\bibitem{Clifton:2011jh} T. Clifton, P. G. Ferreira, A. Padilla, and C. Skordis, ``Modified Gravity and Cosmology,'' arXiv:1106.2476 [astro-ph.CO].
+\bibitem{Forgacs:1979zs} P. Forgacs and N. S. Manton, ``Space-Time Symmetries in Gauge Theories,'' Commun. Math. Phys. \textbf{72}, 15 (1980).
+\bibitem{Jackiw:1979ub} R. Jackiw and N. S. Manton, ``Symmetries And Conservation Laws In Gauge Theories,'' Annals Phys. \textbf{127}, 257 (1980).
 \end{thebibliography}
-
 \end{document}
