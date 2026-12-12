@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktywna symulacja rzutu ukośnego bez oporu powietrza.">
+  <title>Laboratorium rzutu ukośnego</title>
+  <style>
+    :root { color-scheme: light; --ink: #17233c; --muted: #596781; --paper: #f3f6fc; --blue: #345be8; --line: #dce4f1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    header { padding: 2rem max(1rem, calc((100% - 1050px) / 2)); color: white; background: linear-gradient(120deg, #172b60, #4055b0); }
+    header h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); }
+    header p { margin: .5rem 0 0; color: #e0e6ff; }
+    main { width: min(100% - 2rem, 1050px); margin: 1.5rem auto 3rem; }
+    .layout { display: grid; grid-template-columns: minmax(250px, 320px) 1fr; gap: 1rem; align-items: start; }
+    .panel { padding: 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: 0 8px 26px #1a2d5a0d; }
+    h2 { margin: 0 0 .8rem; font-size: 1.25rem; }
+    .control { margin: 1rem 0; }
+    label { display: flex; justify-content: space-between; gap: .5rem; font-weight: 650; }
+    input[type=range] { width: 100%; accent-color: var(--blue); }
+    output { color: var(--blue); font-variant-numeric: tabular-nums; }
+    .buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    button { padding: .65rem .9rem; border: 0; border-radius: 9px; background: var(--blue); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #e9eefb; color: var(--ink); }
+    button:focus-visible, input:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+    canvas { display: block; width: 100%; height: auto; border-radius: 12px; background: #f9fbff; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: .8rem; }
+    .stat { padding: .65rem; border-radius: 10px; background: #f2f5fc; }
+    .stat small { display: block; color: var(--muted); }
+    .stat strong { font-variant-numeric: tabular-nums; }
+    .equation { color: var(--muted); }
+    .key { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .8rem; color: var(--muted); font-size: .92rem; }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Laboratorium rzutu ukośnego</h1>
+    <p>Zmieniaj parametry i obserwuj ruch piłki w polu grawitacyjnym.</p>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="panel" aria-labelledby="controls-title">
+        <h2 id="controls-title">Parametry modelu</h2>
+        <div class="control"><label for="speed">Prędkość początkowa <output id="speed-value"></output></label><input id="speed" type="range" min="10" max="50" value="30"></div>
+        <div class="control"><label for="angle">Kąt wyrzutu <output id="angle-value"></output></label><input id="angle" type="range" min="10" max="80" value="45"></div>
+        <div class="control"><label for="gravity">Przyspieszenie grawitacyjne <output id="gravity-value"></output></label><input id="gravity" type="range" min="2" max="15" step=".1" value="9.8"></div>
+        <div class="control"><label for="height">Wysokość początkowa <output id="height-value"></output></label><input id="height" type="range" min="0" max="20" value="2"></div>
+        <div class="buttons"><button id="play" type="button">Uruchom</button><button class="secondary" id="reset" type="button">Reset</button></div>
+        <p class="equation">Model bez oporu powietrza: x = v₀ cos(α)t, y = h₀ + v₀ sin(α)t − gt²/2.</p>
+      </section>
+      <section class="panel" aria-labelledby="motion-title">
+        <h2 id="motion-title">Tor ruchu i wektory</h2>
+        <canvas id="scene" aria-label="Wykres toru rzutu ukośnego z wektorami prędkości i grawitacji"></canvas>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><small>Czas lotu</small><strong id="flight-time">—</strong> s</div>
+          <div class="stat"><small>Zasięg</small><strong id="range">—</strong> m</div>
+          <div class="stat"><small>Maks. wysokość</small><strong id="max-height">—</strong> m</div>
+        </div>
+        <div class="key"><span>● piłka</span><span>→ v — prędkość</span><span>↓ g — grawitacja</span></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const controls = ["speed", "angle", "gravity", "height"].map($);
+      const canvas = $("scene");
+      const ctx = canvas.getContext("2d");
+      let elapsed = 0;
+      let playing = false;
+      let previous = 0;
+      let frame;
+
+      function model() {
+        const [speed, degrees, gravity, height] = controls.map((input) => Number(input.value));
+        const angle = degrees * Math.PI / 180;
+        const vx = speed * Math.cos(angle);
+        const vy = speed * Math.sin(angle);
+        const flight = (vy + Math.sqrt(vy * vy + 2 * gravity * height)) / gravity;
+        return { speed, degrees, gravity, height, vx, vy, flight, range: vx * flight, maxHeight: height + vy * vy / (2 * gravity) };
+      }
+
+      function drawArrow(x, y, dx, dy, color, label) {
+        const scale = Math.min(1, 52 / Math.max(1, Math.hypot(dx, dy)));
+        const ex = x + dx * scale, ey = y + dy * scale, angle = Math.atan2(ey - y, ex - x);
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - 8 * Math.cos(angle - .45), ey - 8 * Math.sin(angle - .45));
+        ctx.lineTo(ex - 8 * Math.cos(angle + .45), ey - 8 * Math.sin(angle + .45));
+        ctx.closePath(); ctx.fill(); ctx.font = "13px system-ui"; ctx.fillText(label, ex + 5, ey - 5);
+      }
+
+      function draw() {
+        const m = model(), width = canvas.clientWidth, height = Number(canvas.dataset.height);
+        const pad = 42, xmax = Math.max(m.range * 1.1, 1), ymax = Math.max(m.maxHeight * 1.2, 1);
+        const mapX = (x) => pad + (width - pad * 2) * x / xmax;
+        const mapY = (y) => height - pad - (height - pad * 2) * y / ymax;
+        const t = Math.min(elapsed, m.flight);
+        const x = m.vx * t, y = Math.max(0, m.height + m.vy * t - .5 * m.gravity * t * t);
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = "#dce4f1"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad, height - pad); ctx.lineTo(width - pad / 2, height - pad); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad, pad / 2); ctx.lineTo(pad, height - pad); ctx.stroke();
+        ctx.fillStyle = "#596781"; ctx.font = "12px system-ui";
+        ctx.fillText("x [m]", width - pad - 8, height - 12); ctx.fillText("y [m]", 8, pad);
+        ctx.strokeStyle = "#345be8"; ctx.lineWidth = 3; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const sample = m.flight * i / 100;
+          const sx = mapX(m.vx * sample);
+          const sy = mapY(Math.max(0, m.height + m.vy * sample - .5 * m.gravity * sample * sample));
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+        const ballX = mapX(x), ballY = mapY(y);
+        ctx.fillStyle = "#ea6a54"; ctx.beginPath(); ctx.arc(ballX, ballY, 7, 0, Math.PI * 2); ctx.fill();
+        drawArrow(ballX, ballY, m.vx * 2, -(m.vy - m.gravity * t) * 2, "#16966a", "v");
+        drawArrow(ballX, ballY, 0, 35, "#e29b20", "g");
+        $("flight-time").textContent = m.flight.toFixed(2);
+        $("range").textContent = m.range.toFixed(2);
+        $("max-height").textContent = m.maxHeight.toFixed(2);
+      }
+
+      function resize() {
+        const width = canvas.getBoundingClientRect().width;
+        const height = Math.max(300, width * .55);
+        const ratio = window.devicePixelRatio || 1;
+        canvas.dataset.height = height;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        draw();
+      }
+
+      function updateControls() {
+        $("speed-value").textContent = `${controls[0].value} m/s`;
+        $("angle-value").textContent = `${controls[1].value}°`;
+        $("gravity-value").textContent = `${Number(controls[2].value).toFixed(1)} m/s²`;
+        $("height-value").textContent = `${controls[3].value} m`;
+        elapsed = 0; playing = false; $("play").textContent = "Uruchom"; draw();
+      }
+
+      controls.forEach((input) => input.addEventListener("input", updateControls));
+      $("play").addEventListener("click", () => {
+        if (elapsed >= model().flight) elapsed = 0;
+        playing = !playing;
+        $("play").textContent = playing ? "Pauza" : "Wznów";
+      });
+      $("reset").addEventListener("click", () => {
+        elapsed = 0; playing = false; $("play").textContent = "Uruchom"; draw();
+      });
+      function animate(now) {
+        const dt = Math.min((now - previous) / 1000, .05);
+        previous = now;
+        if (playing) {
+          elapsed += dt;
+          if (elapsed >= model().flight) {
+            elapsed = model().flight; playing = false; $("play").textContent = "Uruchom";
+          }
+        }
+        draw();
+        frame = requestAnimationFrame(animate);
+      }
+      window.addEventListener("resize", resize);
+      window.addEventListener("pagehide", () => cancelAnimationFrame(frame), { once: true });
+      updateControls(); resize(); previous = performance.now(); frame = requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
