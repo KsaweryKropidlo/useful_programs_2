@@ -25,7 +25,7 @@
 Źródło listy: \url{https://wfa.uwr.edu.pl/wp-content/uploads/sites/216/2025/10/Pytania-lic-Fizyka-I-st.pdf}
 \end{center}
 \begin{quote}\small
-Zakres opracowania odpowiada 29 punktom fizyki ogólnej oraz trzem pierwszym pytaniom fizyki teoretycznej, które można było potwierdzić w dostępnym tekście listy. Pełny PDF należy sprawdzić przed egzaminem; niezweryfikowanej dalszej części listy teoretycznej nie uzupełniam przez zgadywanie. Zależności podano w standardowych konwencjach, a ich stosowalność zależy od założeń konkretnego problemu.
+Zakres opracowania odpowiada 29 punktom fizyki ogólnej oraz trzem pierwszym pytaniom fizyki teoretycznej, które można było potwierdzić w dostępnym tekście listy. Dalsze podrozdziały fizyki teoretycznej są uzupełnieniem z mechaniki klasycznej, a nie przypisaniem kolejnych tematów do oficjalnej listy. Zależności podano w standardowych konwencjach, a ich stosowalność zależy od założeń konkretnego problemu.
 \end{quote}
 \tableofcontents
 \newpage
@@ -68,7 +68,7 @@ Prawa Keplera opisują orbity planet: orbity są elipsami z centralnym ciałem w
 \odp Powiąż prawa Keplera z zachowaniem momentu pędu i wyprowadź prędkość satelity na orbicie kołowej.
 
 \topic{Statyka i dynamika płynów: prawa Pascala i Archimedesa, równanie ciągłości i Bernoulliego}{plyny}
-Ciśnienie jest siłą przypadającą na jednostkę powierzchni, $p=F_\perp/A$. W płynie w spoczynku ciśnienie na głębokości $h$ rośnie o $\rho gh$ względem powierzchni. Prawo Pascala stwierdza, że zmiana ciśnienia wywierana na zamknięty płyn przenosi się do wszystkich jego punktów; stanowi podstawę działania prasy hydraulicznej. Prawo Archimedesa mówi, że na ciało zanurzone działa skierowana ku górze siła wyporu równa ciężarowi wypartego płynu, $F_w=\rho_{pł}gV_{wypartego}$. Pływanie zależy od porównania średniej gęstości ciała z gęstością płynu.
+Ciśnienie jest siłą przypadającą na jednostkę powierzchni, $p=F_\perp/A$. W płynie w spoczynku ciśnienie na głębokości $h$ rośnie o $\rho gh$ względem powierzchni. Prawo Pascala stwierdza, że zmiana ciśnienia wywierana na zamknięty płyn przenosi się do wszystkich jego punktów; stanowi podstawę działania prasy hydraulicznej. Prawo Archimedesa mówi, że na ciało zanurzone działa skierowana ku górze siła wyporu równa ciężarowi wypartego płynu, $F_w=\rho_{\text{pł}}gV_{\text{wypartego}}$. Pływanie zależy od porównania średniej gęstości ciała z gęstością płynu.
 
 Dla ustalonego przepływu nieściśliwego płynu przez przewód zachodzi równanie ciągłości $A v=\mathrm{const}$: węższy przekrój oznacza większą prędkość. Równanie Bernoulliego dla idealnego, nielepkiego płynu wzdłuż linii prądu ma postać $p+\rho v^2/2+\rho gh=\mathrm{const}$. Wyraża bilans energii na jednostkę objętości i tłumaczy między innymi zmianę ciśnienia przy zwężeniu przewodu. Nie wolno stosować go bez uwzględnienia strat lepkościowych ani pomp. W realnych przepływach pojawiają się turbulencje i straty ciśnienia.
 \odp Wskaż założenia Bernoulliego oraz wyjaśnij, dlaczego ciało zanurzone odczuwa siłę wyporu.
@@ -225,11 +225,62 @@ Formalizm Hamiltona używa współrzędnych uogólnionych $q_i$ i pędów kanoni
 Dla oscylatora $L=m\dot x^2/2-kx^2/2$ pęd kanoniczny wynosi $p=m\dot x$. Po transformacji otrzymujemy $H=p^2/(2m)+kx^2/2$. Równania Hamiltona dają $\dot x=p/m$ oraz $\dot p=-kx$, a po połączeniu $m\ddot x+kx=0$. Hamiltonian jest tu sumą energii kinetycznej i potencjalnej, stałą w czasie. Przestrzeń fazowa ma osie $x,p$; trajektorie oscylatora są krzywymi stałego $H$, w tym przypadku elipsami. Formalizm Hamiltona jest podstawą mechaniki statystycznej i kanonicznej, a w odpowiedniej transformacji prowadzi do mechaniki kwantowej.
 \odp Przejdź od Lagrangianu oscylatora do Hamiltonianu i pokaż, że równania Hamiltona odtwarzają równanie ruchu.
 
+\topic{Twierdzenie Noether i prawa zachowania}{noether}
+Twierdzenie Noether wiąże ciągłe symetrie działania z wielkościami zachowanymi. Rozważmy transformację współrzędnych $q_i\mapsto q_i+\varepsilon\xi_i(q,t)$, dla której zmiana Lagrangianu jest pochodną zupełną, $\delta L=\varepsilon\,dG/dt$. Wzdłuż rozwiązań równań Lagrange'a zachowana jest wówczas wielkość
+\[
+Q=\sum_i p_i\xi_i-G,\qquad p_i=\frac{\partial L}{\partial\dot q_i}.
+\]
+Wynik ten wymaga ciągłej symetrii działania; nie każda zachowana wielkość wynika z oczywistej symetrii współrzędnych.
+
+Jednorodność przestrzeni, czyli niezmienniczość względem przesunięć, prowadzi do zachowania pędu. Izotropia przestrzeni (niezmienniczość względem obrotów) daje zachowanie momentu pędu, a niezmienniczość względem przesunięć w czasie — energii, gdy Lagrangian nie zależy jawnie od czasu. Przykładowo dla cząstki swobodnej $L=m\dot{\vec r}^{\,2}/2$ translacja $\vec r\mapsto\vec r+\varepsilon\vec a$ daje zachowany rzut pędu na kierunek $\vec a$. Zasada ta wyjaśnia, dlaczego prawa zachowania można rozpoznać z symetrii układu, zanim rozwiąże się równania ruchu.
+\odp Wskaż symetrię przestrzenną, obrotową i czasową oraz odpowiadające im prawa zachowania; podaj założenia dla zachowania energii.
+
+\topic{Ruch w polu centralnym i problem Keplera}{polecentralne}
+Pole centralne ma siłę skierowaną wzdłuż promienia i zależną wyłącznie od odległości od środka, $\vec F=F(r)\hat{\vec r}$. Moment siły względem środka jest zerowy, więc moment pędu $\vec L=\vec r\times\vec p$ jest stały. Ruch odbywa się w płaszczyźnie prostopadłej do $\vec L$. Dla dwóch oddziałujących ciał problem można sprowadzić do ruchu cząstki o masie zredukowanej $\mu=m_1m_2/(m_1+m_2)$ w potencjale zależnym od odległości względnej.
+
+Przy zachowanym momencie pędu $L$ radialny ruch równoważny jest ruchowi jednowymiarowemu w potencjale efektywnym
+\[
+U_{\rm eff}(r)=U(r)+\frac{L^2}{2\mu r^2},\qquad
+E=\frac{\mu\dot r^2}{2}+U_{\rm eff}(r).
+\]
+Drugi składnik jest barierą odśrodkową. Dla grawitacyjnego lub kulombowskiego potencjału przyciągającego $U(r)=-\kappa/r$ orbity spełniają
+$r(\varphi)=p/(1+e\cos\varphi)$, gdzie $p=L^2/(\mu\kappa)$, a mimośród $e$ rozstrzyga o kształcie orbity: $e<1$ daje elipsę, $e=1$ parabolę, a $e>1$ hiperbolę. W przypadku grawitacyjnym orbita eliptyczna jest związana, natomiast parabola i hiperbola odpowiadają ruchowi niezwiązanemu. Potencjał efektywny pozwala analizować punkty zwrotne i stabilność orbit kołowych.
+\odp Wyjaśnij, dlaczego moment pędu jest zachowany w polu centralnym, i odczytaj z $U_{\rm eff}$ warunek ruchu związanego.
+
+\topic{Dynamika bryły sztywnej i tensor bezwładności}{brylasztywna}
+Bryła sztywna jest układem punktów, których wzajemne odległości pozostają stałe. Jej ruch obrotowy opisuje wektor prędkości kątowej $\vec\omega$. Względem ustalonego punktu energia kinetyczna obrotu ma postać $T=\frac12\vec\omega\cdot\mathbf I\vec\omega$, gdzie tensor bezwładności
+\[
+I_{ij}=\int \rho(\vec r)\bigl(r^2\delta_{ij}-x_i x_j\bigr)\,dV
+\]
+uwzględnia rozkład masy względem wybranego początku układu. W osiach głównych tensor jest diagonalny, a składowe momentu pędu spełniają $L_i=I_i\omega_i$. Dla obrotu wokół ustalonej osi wzory upraszczają się do $L=I\omega$ i $T=I\omega^2/2$.
+
+Moment siły zewnętrznej spełnia $\vec M=d\vec L/dt$ w układzie inercjalnym. W obracających się osiach związanych z bryłą równania Eulera mają postać
+\[
+M_1=I_1\dot\omega_1+(I_3-I_2)\omega_2\omega_3,\quad
+M_2=I_2\dot\omega_2+(I_1-I_3)\omega_3\omega_1,\quad
+M_3=I_3\dot\omega_3+(I_2-I_1)\omega_1\omega_2.
+\]
+Wynika stąd, że przy swobodnym obrocie $\vec L$ może być stały, choć kierunek $\vec\omega$ zmienia się względem bryły. Obrót wokół osi o największym lub najmniejszym głównym momencie bezwładności jest stabilny przy małych zaburzeniach, a wokół osi pośredniej — niestabilny (efekt rakiety tenisowej). W analizie trzeba rozróżniać stałość wektora momentu pędu w przestrzeni od zmian jego składowych w obracającym się układzie.
+\odp Wyjaśnij, dlaczego w ogólnym ruchu bryły $\vec L$ i $\vec\omega$ nie muszą być równoległe, oraz podaj znaczenie osi głównych.
+
+\topic{Małe drgania i mody normalne}{modynormalne}
+Małe drgania rozpatruje się w pobliżu stabilnego położenia równowagi. Niech $\eta_i$ oznaczają niewielkie odchylenia współrzędnych od tego położenia. Po rozwinięciu energii potencjalnej do drugiego rzędu i przy przybliżeniu kwadratowej energii kinetycznej otrzymuje się
+\[
+T=\frac12\dot{\boldsymbol\eta}^{\,T}\mathbf M\dot{\boldsymbol\eta},\qquad
+V=V_0+\frac12\boldsymbol\eta^T\mathbf K\boldsymbol\eta,\qquad
+\mathbf M\ddot{\boldsymbol\eta}+\mathbf K\boldsymbol\eta=0.
+\]
+Macierze $\mathbf M$ i $\mathbf K$ są odpowiednio macierzą mas i macierzą stałych siłowych (hesjanem potencjału w równowadze). Szukając rozwiązań harmonicznych $\boldsymbol\eta=\boldsymbol a e^{i\omega t}$, otrzymujemy zagadnienie własne $\mathbf K\boldsymbol a=\omega^2\mathbf M\boldsymbol a$. Wartości własne wyznaczają kwadraty częstości własnych, a wektory własne — mody normalne, w których wszystkie współrzędne oscylują z tą samą częstością i ustalonymi proporcjami amplitud. Stabilność lokalna wymaga dodatnich częstości własnych, z pominięciem ewentualnych modów zerowych wynikających z symetrii.
+
+Dla dwóch jednakowych mas $m$ połączonych sprężynami o stałej $k$ ze ścianami i ze sobą równania prowadzą do modów współfazowego i przeciwfazowego. Ich częstości wynoszą odpowiednio $\omega_1=\sqrt{k/m}$ i $\omega_2=\sqrt{3k/m}$: w pierwszym modzie środkowa sprężyna się nie odkształca, w drugim jej odkształcenie zwiększa siłę przywracającą. Przybliżenie małych drgań jest lokalne — zakłada małe wychylenia, pomija wyższe potęgi w rozwinięciu potencjału i nie opisuje nieliniowych efektów przy dużej amplitudzie.
+\odp Zapisz równanie własne modów normalnych i wyjaśnij, dlaczego dodatniość macierzy $\mathbf K$ jest związana ze stabilnością równowagi.
+
 \section*{Bibliografia i uwagi}
 \begin{itemize}
 \item Wydział Fizyki i Astronomii Uniwersytetu Wrocławskiego, \emph{Listy pytań na egzamin dyplomowy Fizyka I stopnia}, \url{https://wfa.uwr.edu.pl/wp-content/uploads/sites/216/2025/10/Pytania-lic-Fizyka-I-st.pdf}.
 \item D. Halliday, R. Resnick, J. Walker, \emph{Podstawy fizyki}.
 \item H. D. Young, R. A. Freedman, \emph{Sears i Zemansky. Fizyka uniwersytecka}.
 \item J. R. Taylor, \emph{Mechanika klasyczna}.
+\item H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}.
 \end{itemize}
 \end{document}
