@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Moja strona o zainteresowaniach i planie nauki.">
+  <title>Moja strona — zainteresowania i nauka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container hero">
+      <div>
+        <p class="eyebrow">Poznajmy się</p>
+        <h1>Moja pierwsza strona internetowa</h1>
+        <p class="intro">Kilka słów o mnie, moich zainteresowaniach i tym, czego uczę się krok po kroku.</p>
+      </div>
+      <figure class="planet-figure">
+        <img src="images/obraz.png" alt="Ilustracja Słońca i planet Układu Słonecznego">
+        <figcaption>Odkrywanie świata zaczyna się od ciekawości.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="about-title">
+      <p class="eyebrow">Kilka zdań o mnie</p>
+      <h2 id="about-title">O mnie</h2>
+      <p>Cześć! To jest moja strona internetowa przygotowana w HTML i CSS.</p>
+      <p>Lubię poznawać nowe technologie i dowiadywać się, jak działa internet.</p>
+    </section>
+
+    <section class="card" aria-labelledby="interests-title">
+      <p class="eyebrow">Co lubię robić?</p>
+      <h2 id="interests-title">Moje zainteresowania</h2>
+      <ul class="fact-list">
+        <li>Programowanie</li>
+        <li>Muzyka</li>
+        <li>Podróże</li>
+        <li>Odkrywanie ciekawostek o kosmosie</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="plan-title">
+      <p class="eyebrow">Małe kroki, duże postępy</p>
+      <h2 id="plan-title">Plan nauki</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Tematy do poznania</caption>
+          <thead>
+            <tr>
+              <th scope="col">Temat</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Podstawy HTML</td>
+              <td>W trakcie</td>
+            </tr>
+            <tr>
+              <td>Tworzenie list i tabel</td>
+              <td>Ukończone</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="more">Chcesz poznać HTML? Zajrzyj do dokumentacji <a href="https://developer.mozilla.org/pl/docs/Web/HTML">MDN Web Docs</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Moja strona · HTML + CSS + obraz</div>
+  </footer>
+</body>
+</html>
