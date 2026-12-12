@@ -1,0 +1,373 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=2.5cm}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\e}{\mathrm{e}}
+
+\title{\textbf{Praca domowa}\\Analiza matematyczna -- Lista 4}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\textit{Opracowanie obejmuje zadania z przesłanej listy 4. Przyjmujemy, że szeregi
+są indeksowane od $n=1$. W zadaniu 6 określenie „szereg naprzemienny”
+interpretujemy jako szereg o wyrazie $(-1)^{n+1}(\sqrt[n]{3}-1)$.}
+
+\section*{Zadanie 1}
+\textbf{Treść.} Wykaż, że dla każdego $c\in\R_+$ szereg o wyrazie ogólnym
+\[
+a_n=\frac{c^n}{n!}
+\]
+jest zbieżny. Wywnioskuj stąd, że $\frac{c^n}{n!}\to 0$.
+
+\textbf{Potrzebna teoria.} Kryterium d'Alemberta mówi, że jeśli dla wyrazów
+dodatnich istnieje granica
+\[
+L=\lim_{n\to\infty}\frac{a_{n+1}}{a_n},
+\]
+to szereg jest zbieżny dla $L<1$, a rozbieżny dla $L>1$.
+
+\textbf{Rozwiązanie.} Dla $c>0$ mamy
+\[
+\frac{a_{n+1}}{a_n}
+=\frac{c^{n+1}}{(n+1)!}\cdot\frac{n!}{c^n}
+=\frac{c}{n+1}.
+\]
+Zatem
+\[
+\lim_{n\to\infty}\frac{a_{n+1}}{a_n}
+=\lim_{n\to\infty}\frac{c}{n+1}=0<1.
+\]
+Na mocy kryterium d'Alemberta szereg jest zbieżny. Dla $c=0$ wszystkie
+wyrazy są równe zeru, więc wniosek również jest prawdziwy.
+
+Każdy zbieżny szereg o wyrazach nieujemnych ma wyrazy dążące do zera.
+Otrzymujemy więc
+\[
+\boxed{\lim_{n\to\infty}\frac{c^n}{n!}=0.}
+\]
+
+\section*{Zadanie 2}
+\textbf{Treść.} Niech $k\in\N$ i $c>1$. Wykaż, że szereg o wyrazie ogólnym
+\[
+a_n=\frac{n^k}{c^n}
+\]
+jest zbieżny. Wywnioskuj stąd, że $\frac{n^k}{c^n}\to 0$.
+
+\textbf{Potrzebna teoria.} Zastosujemy kryterium d'Alemberta: dla dodatnich
+wyrazów szereg jest zbieżny, gdy granica ilorazu kolejnych wyrazów jest
+mniejsza od $1$.
+
+\textbf{Rozwiązanie.} Obliczamy
+\[
+\frac{a_{n+1}}{a_n}
+=\frac{(n+1)^k}{c^{n+1}}\cdot\frac{c^n}{n^k}
+=\frac{1}{c}\left(1+\frac{1}{n}\right)^k.
+\]
+Ponieważ $k$ jest ustalone, zachodzi
+\[
+\lim_{n\to\infty}\frac{a_{n+1}}{a_n}
+=\frac{1}{c}<1.
+\]
+Kryterium d'Alemberta daje zbieżność szeregu. W konsekwencji jego wyraz
+ogólny dąży do zera:
+\[
+\boxed{\lim_{n\to\infty}\frac{n^k}{c^n}=0.}
+\]
+
+\section*{Zadanie 3}
+\textbf{Treść.} Wykaż, że szereg o wyrazie ogólnym
+\[
+a_n=\frac{1}{4n^2-1}
+\]
+jest zbieżny i oblicz jego sumę.
+
+\textbf{Potrzebna teoria.} Rozkład na ułamki proste może przekształcić
+szereg w teleskopowy, czyli taki, w którym większość składników sum
+częściowych się redukuje.
+
+\textbf{Rozwiązanie.} Rozkładamy mianownik:
+\[
+4n^2-1=(2n-1)(2n+1).
+\]
+Następnie
+\[
+\frac{1}{4n^2-1}
+=\frac{1}{(2n-1)(2n+1)}
+=\frac12\left(\frac{1}{2n-1}-\frac{1}{2n+1}\right).
+\]
+Suma częściowa ma zatem postać
+\begin{align*}
+S_N
+&=\sum_{n=1}^{N}\frac{1}{4n^2-1}\\
+&=\frac12\left[
+\left(1-\frac13\right)
++\left(\frac13-\frac15\right)
++\cdots
++\left(\frac{1}{2N-1}-\frac{1}{2N+1}\right)
+\right]\\
+&=\frac12\left(1-\frac{1}{2N+1}\right).
+\end{align*}
+Przechodząc z $N$ do nieskończoności, otrzymujemy
+\[
+\sum_{n=1}^{\infty}\frac{1}{4n^2-1}
+=\lim_{N\to\infty}S_N
+=\frac12.
+\]
+W szczególności szereg jest zbieżny, a jego suma wynosi
+\[
+\boxed{S=\frac12.}
+\]
+
+\section*{Zadanie 4}
+\textbf{Treść.} Niech $c>0$. Zbadaj zbieżność szeregu o wyrazie ogólnym
+\[
+a_n=\frac{c^n n!}{n^n}.
+\]
+Rozpatrz osobno przypadki: $c<\e$, $c=\e$ i $c>\e$.
+
+\textbf{Potrzebna teoria.} Wykorzystamy wzór Stirlinga:
+\[
+n!\sim \sqrt{2\pi n}\left(\frac{n}{\e}\right)^n,
+\qquad n\to\infty.
+\]
+Zapis $u_n\sim v_n$ oznacza, że $\lim u_n/v_n=1$.
+
+\textbf{Rozwiązanie.} Ze wzoru Stirlinga wynika
+\[
+a_n=\frac{c^n n!}{n^n}
+\sim \sqrt{2\pi n}\left(\frac{c}{\e}\right)^n.
+\]
+
+\textbf{Przypadek 1: $0<c<\e$.} Wtedy $0<c/\e<1$. Czynnik wykładniczy
+$(c/\e)^n$ maleje szybciej niż rośnie $\sqrt{n}$, zatem
+\[
+\lim_{n\to\infty}a_n=0
+\quad\text{oraz}\quad
+\lim_{n\to\infty}\sqrt[n]{a_n}=\frac{c}{\e}<1.
+\]
+Z kryterium pierwiastkowego szereg jest zbieżny.
+
+\textbf{Przypadek 2: $c=\e$.} Wówczas
+\[
+a_n\sim\sqrt{2\pi n},
+\]
+więc $a_n$ nie dąży do zera (w rzeczywistości rośnie bez ograniczeń).
+Warunek konieczny zbieżności szeregu nie jest spełniony. Szereg jest
+rozbieżny.
+
+\textbf{Przypadek 3: $c>\e$.} Mamy $c/\e>1$, a więc
+\[
+a_n\sim\sqrt{2\pi n}\left(\frac{c}{\e}\right)^n\longrightarrow\infty.
+\]
+Wyraz ogólny nie dąży do zera, zatem szereg jest rozbieżny.
+
+Ostatecznie:
+\[
+\boxed{
+\begin{cases}
+\text{szereg zbieżny}, & 0<c<\e,\\
+\text{szereg rozbieżny}, & c\ge \e.
+\end{cases}}
+\]
+
+\section*{Zadanie 5}
+\textbf{Treść.} Zbadaj zbieżność szeregów o podanych wyrazach ogólnych:
+\[
+\text{a)}\quad a_n=\ln\left(1+\frac1n\right),\qquad
+\text{b)}\quad a_n=\frac{(\arctan n)^n}{2^n},\qquad
+\text{c)}\quad a_n=\sqrt{n^2+1}-n.
+\]
+
+\subsection*{Punkt a)}
+\textbf{Potrzebna teoria.} Dla logarytmów można wykorzystać własność
+$\ln x-\ln y=\ln(x/y)$. Warto też obliczyć sumę częściową.
+
+\textbf{Rozwiązanie.} Mamy
+\[
+a_n=\ln\left(\frac{n+1}{n}\right)=\ln(n+1)-\ln n.
+\]
+Stąd suma częściowa teleskopuje:
+\begin{align*}
+S_N
+&=\sum_{n=1}^{N}\bigl(\ln(n+1)-\ln n\bigr)\\
+&=\ln(N+1)-\ln 1
+=\ln(N+1).
+\end{align*}
+Ponieważ $\ln(N+1)\to\infty$, szereg jest rozbieżny:
+\[
+\boxed{\sum_{n=1}^{\infty}\ln\left(1+\frac1n\right)
+\text{ jest rozbieżny}.}
+\]
+
+\subsection*{Punkt b)}
+\textbf{Potrzebna teoria.} Kryterium pierwiastkowe: jeśli
+$\limsup_{n\to\infty}\sqrt[n]{a_n}<1$ dla wyrazów nieujemnych, to szereg
+jest zbieżny.
+
+\textbf{Rozwiązanie.} Dla
+$a_n=((\arctan n)/2)^n$ otrzymujemy
+\[
+\sqrt[n]{a_n}=\frac{\arctan n}{2}.
+\]
+Ponieważ
+\[
+\lim_{n\to\infty}\arctan n=\frac{\pi}{2},
+\]
+to
+\[
+\lim_{n\to\infty}\sqrt[n]{a_n}=\frac{\pi}{4}<1.
+\]
+Z kryterium pierwiastkowego wynika zbieżność szeregu:
+\[
+\boxed{\sum_{n=1}^{\infty}\frac{(\arctan n)^n}{2^n}
+\text{ jest zbieżny}.}
+\]
+
+\subsection*{Punkt c)}
+\textbf{Potrzebna teoria.} Przy wyrażeniach z pierwiastkiem często pomaga
+usunięcie niewymierności przez pomnożenie przez wyrażenie sprzężone.
+Porównamy otrzymany wyraz z wyrazem szeregu harmonicznego.
+
+\textbf{Rozwiązanie.} Usuwamy niewymierność:
+\[
+\sqrt{n^2+1}-n
+=\frac{(\sqrt{n^2+1}-n)(\sqrt{n^2+1}+n)}
+{\sqrt{n^2+1}+n}
+=\frac{1}{\sqrt{n^2+1}+n}.
+\]
+Dla $n\ge1$ zachodzi
+\[
+\sqrt{n^2+1}<n+1,
+\]
+a zatem
+\[
+0<\frac{1}{\sqrt{n^2+1}+n}
+>\frac{1}{2n+1}
+\ge\frac{1}{3n}.
+\]
+Szereg $\sum_{n=1}^{\infty}1/(3n)$ jest rozbieżny, więc na mocy
+kryterium porównawczego również badany szereg jest rozbieżny:
+\[
+\boxed{\sum_{n=1}^{\infty}\left(\sqrt{n^2+1}-n\right)
+\text{ jest rozbieżny}.}
+\]
+
+\section*{Zadanie 6}
+\textbf{Treść.} Zbadaj zbieżność szeregu naprzemiennego o wyrazie
+\[
+a_n=\sqrt[n]{3}-1.
+\]
+Czy jest on zbieżny bezwzględnie?
+
+\textbf{Potrzebna teoria.} Kryterium Leibniza: szereg
+$\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ jest zbieżny, jeśli
+$b_n\ge0$, ciąg $(b_n)$ jest nierosnący oraz $b_n\to0$.
+Zbieżność bezwzględna oznacza zbieżność szeregu $\sum |a_n|$.
+
+\textbf{Rozwiązanie.} Oznaczmy
+\[
+b_n=\sqrt[n]{3}-1=3^{1/n}-1.
+\]
+Mamy $b_n>0$ oraz
+\[
+\lim_{n\to\infty}b_n
+=\lim_{n\to\infty}\left(\e^{\frac{\ln3}{n}}-1\right)=0.
+\]
+Ciąg $1/n$ jest malejący, więc ciąg $3^{1/n}$, a tym samym $b_n$,
+jest malejący. Wszystkie założenia kryterium Leibniza są spełnione.
+Szereg naprzemienny jest zatem zbieżny.
+
+Sprawdzimy zbieżność bezwzględną. Z nierówności $\e^x>1+x$ dla $x>0$
+wynika
+\[
+b_n=\e^{\frac{\ln3}{n}}-1>\frac{\ln3}{n}.
+\]
+Wobec tego
+\[
+\sum_{n=1}^{\infty}|(-1)^{n+1}b_n|
+=\sum_{n=1}^{\infty}b_n
+>\ln3\sum_{n=1}^{\infty}\frac1n.
+\]
+Szereg harmoniczny jest rozbieżny, więc szereg wartości bezwzględnych
+także jest rozbieżny. Ostatecznie szereg jest
+\[
+\boxed{\text{zbieżny warunkowo, ale nie bezwzględnie}.}
+\]
+
+\section*{Zadanie 7}
+\textbf{Treść.} Piłkę upuszczono na ziemię z wysokości $1\,\mathrm{m}$.
+Po jakim czasie piłka znajdzie się w spoczynku, jeżeli przy każdym
+zderzeniu z ziemią traci połowę energii kinetycznej? Opór powietrza
+pomijamy, a wymiary piłki zaniedbujemy.
+
+\textbf{Potrzebna teoria.} Energia kinetyczna jest proporcjonalna do
+kwadratu prędkości:
+\[
+E_k=\frac12 mv^2.
+\]
+Podczas ruchu bez oporu powietrza energia mechaniczna jest zachowana,
+więc wysokość, na jaką wznosi się piłka po odbiciu, jest proporcjonalna
+do energii kinetycznej tuż po zderzeniu. Czas swobodnego spadania
+z wysokości $h$ wynosi $\sqrt{2h/g}$.
+
+\textbf{Rozwiązanie.} Przed pierwszym zderzeniem piłka spada z wysokości
+$h_0=1\,\mathrm{m}$. Po każdym zderzeniu pozostaje połowa energii
+kinetycznej, zatem wysokość kolejnego odbicia jest połową poprzedniej:
+\[
+h_j=\frac{1}{2^j}\,\mathrm{m},\qquad j=0,1,2,\ldots
+\]
+Czas pierwszego spadania wynosi
+\[
+t_0=\sqrt{\frac{2h_0}{g}}=\sqrt{\frac{2}{g}}.
+\]
+Po odbiciu z wysokości $h_j$ piłka wznosi się, a następnie spada
+z powrotem na ziemię. Czas takiego pełnego lotu wynosi
+\[
+t_j=2\sqrt{\frac{2h_j}{g}}
+=2\sqrt{\frac{2}{g}}\left(\frac{1}{\sqrt2}\right)^j,
+\qquad j\ge1.
+\]
+Całkowity czas do granicznego spoczynku jest sumą
+\[
+T=\sqrt{\frac{2}{g}}+
+2\sqrt{\frac{2}{g}}\sum_{j=1}^{\infty}
+\left(\frac{1}{\sqrt2}\right)^j.
+\]
+Korzystamy ze wzoru na sumę szeregu geometrycznego:
+\[
+\sum_{j=1}^{\infty}\left(\frac{1}{\sqrt2}\right)^j
+=\frac{1/\sqrt2}{1-1/\sqrt2}
+=\frac{1}{\sqrt2-1}.
+\]
+Zatem
+\begin{align*}
+T&=\sqrt{\frac{2}{g}}\left(1+\frac{2}{\sqrt2-1}\right)\\
+&=\sqrt{\frac{2}{g}}\left(3+2\sqrt2\right).
+\end{align*}
+Dla standardowej wartości $g=9{,}81\,\mathrm{m/s^2}$ otrzymujemy
+\[
+T\approx \sqrt{\frac{2}{9{,}81}}(3+2\sqrt2)
+\approx 2{,}63\,\mathrm{s}.
+\]
+\[
+\boxed{T=\left(3+2\sqrt2\right)\sqrt{\frac{2}{g}}
+\approx 2{,}63\,\mathrm{s}.}
+\]
+Piłka osiąga spoczynek w granicy po nieskończenie wielu odbiciach,
+ale suma czasów tych odbić jest skończona.
+
+\end{document}
