@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[polish]{babel}
 \usepackage{amsmath,amssymb}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric}
@@ -47,33 +48,69 @@
 \end{frame}
 
 \section{Pomysł}
+
 % 3/10
 \begin{frame}{Jak znaleźć jedną rzecz w milionie?}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Podejście liniowe}
-        Sprawdzamy element za elementem, aż trafimy na szukany.
-        \[
-          1,\ 2,\ 3,\ \ldots,\ n
-        \]
-        W najgorszym przypadku: \alert{$n$ porównań}.
-      \end{block}
+
+\begin{columns}[T,onlytextwidth]
+
+    % LEWA STRONA — TREŚĆ
+    \begin{column}{0.55\textwidth}
+
+        \begin{block}{Podejście liniowe}
+            Sprawdzamy element za elementem,
+            aż trafimy na szukany.
+
+            \[
+                1,\ 2,\ 3,\ \ldots,\ n
+            \]
+
+            W najgorszym przypadku:
+            \alert{$n$ porównań}.
+        \end{block}
+
+        \begin{exampleblock}{Podejście binarne}
+            Zaglądamy do środka i za każdym razem
+            odrzucamy połowę danych.
+
+            \[
+                n \longrightarrow \frac n2
+                \longrightarrow \frac n4
+                \longrightarrow \cdots
+            \]
+
+            Warunek: dane muszą być posortowane.
+        \end{exampleblock}
+
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{Podejście binarne}
-        Zaglądamy do środka i za każdym razem odrzucamy połowę danych.
-        \[
-          n \longrightarrow \frac n2 \longrightarrow \frac n4 \longrightarrow \cdots
-        \]
-        Warunek: dane muszą być posortowane.
-      \end{exampleblock}
+
+    % PRAWA STRONA — GRAFIKA
+    \begin{column}{0.43\textwidth}
+        \centering
+
+        \includegraphics[
+            width=\linewidth,
+            height=0.58\textheight,
+            keepaspectratio
+        ]{binary_search.png}
+
+        \vspace{0.2cm}
+
+        {\scriptsize\color{DeepBlue}
+        Kosmiczna perspektywa efektywnego wyszukiwania}
     \end{column}
-  \end{columns}
-  \vspace{1ex}
-  \begin{alertblock}{Kluczowa intuicja}
-    Nie przeglądaj wszystkiego — wykorzystaj informację, którą daje porządek!
-  \end{alertblock}
+
+\end{columns}
+
+\vspace{0.4ex}
+
+\begin{alertblock}{Kluczowa intuicja}
+    Nie przeglądaj wszystkiego — wykorzystaj informację,
+    którą daje porządek!
+\end{alertblock}
+
 \end{frame}
+
 
 \section{Jak to działa?}
 % 4/10
